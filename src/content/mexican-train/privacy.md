@@ -1,8 +1,3 @@
----
-layout: page
-title: Mexican Train Scan & Score privacy policy
-description: How Mexican Train Scan & Score handles your information.
----
 # Privacy Policy for Mexican Train Scan & Score
 
 Effective December 5, 2026

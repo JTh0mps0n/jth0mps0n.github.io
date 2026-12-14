@@ -1,0 +1,11 @@
+{
+  "title": "Justin Thompson",
+  "homeTitle": "Justin Thompson — apps and games",
+  "description": "Apps and games by Justin Thompson, a software developer.",
+  "url": "https://jth0mps0n.github.io",
+  "email": "justindthompson.dev@gmail.com",
+  "githubUrl": "https://github.com/JTh0mps0n",
+  "linkedinUrl": "",
+  "heroRoles": ["apps", "games", "tools"],
+  "nav": [{ "title": "Apps", "url": "/#apps" }]
+}

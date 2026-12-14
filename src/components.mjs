@@ -1,0 +1,118 @@
+import { escapeHtml as esc } from "./html.mjs";
+import { icon } from "./icons.mjs";
+
+export function appStatus(app) {
+  const availability = app.appStoreUrl ? "on the App Store" : "coming soon";
+  return `${esc(app.platform)} &middot; ${availability}`;
+}
+
+export function appPath(app) {
+  return `/apps/${app.id}/`;
+}
+
+export function privacyPath(app) {
+  return `${appPath(app)}privacy/`;
+}
+
+export function header(site) {
+  const links = site.nav.map((item) => `<a href="${esc(item.url)}">${esc(item.title)}</a>`).join("\n      ");
+  return `<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="site-header__name" href="/">${esc(site.title)}</a>
+    <nav class="site-header__nav mono" aria-label="Main">
+      ${links}
+    </nav>
+  </div>
+</header>`;
+}
+
+export function socialLinks(site) {
+  const entries = [
+    { href: site.githubUrl, name: "github", label: "GitHub" },
+    { href: site.linkedinUrl, name: "linkedin", label: "LinkedIn" },
+    { href: `mailto:${site.email}`, name: "mail", label: "Email" },
+  ];
+  const items = entries
+    .filter((entry) => entry.href)
+    .map((entry) => `<li><a href="${esc(entry.href)}">${icon(entry.name)} ${entry.label}</a></li>`)
+    .join("\n  ");
+  return `<ul class="social-links mono" role="list">\n  ${items}\n</ul>`;
+}
+
+export function footer(site, year) {
+  return `<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    ${socialLinks(site)}
+    <p class="mono site-footer__copy">&copy; ${year} ${esc(site.title)}</p>
+  </div>
+</footer>`;
+}
+
+export function appCard(app) {
+  return `<a class="app-card" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};">
+  <span class="app-card__art">
+    <img src="${esc(app.icon)}" width="112" height="112" alt="" loading="lazy">
+  </span>
+  <span class="app-card__body">
+    <strong class="app-card__name">${esc(app.name)}</strong>
+    <span class="app-card__tagline">${esc(app.tagline)}</span>
+    <span class="app-card__status mono">${appStatus(app)}</span>
+  </span>
+</a>`;
+}
+
+function storeButton(app) {
+  if (app.appStoreUrl) {
+    return `<a class="button button-primary" href="${esc(app.appStoreUrl)}">${icon("apple")} Download on the App Store</a>`;
+  }
+  return `<span class="button button-disabled mono" aria-disabled="true">${icon("apple")} App Store &mdash; coming soon</span>`;
+}
+
+export function appPage(app, descriptionHtml) {
+  return `<article class="wrap app-page">
+  <header class="app-hero">
+    <img class="app-hero__icon" src="${esc(app.iconLarge)}" width="144" height="144" alt="">
+    <div class="app-hero__text">
+      <p class="label mono">${appStatus(app)}</p>
+      <h1>${esc(app.name)}</h1>
+      <p class="app-hero__tagline">${esc(app.tagline)}</p>
+      <div class="app-hero__actions">
+        ${storeButton(app)}
+      </div>
+    </div>
+  </header>
+
+  <div class="prose">
+    ${descriptionHtml}
+  </div>
+
+  <nav class="app-links mono" aria-label="${esc(app.name)} links">
+    <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
+    <a href="mailto:${esc(app.supportEmail)}">Support ${icon("arrow")}</a>
+  </nav>
+</article>`;
+}
+
+export function homePage(site, apps) {
+  const roles = site.heroRoles;
+  const cards = apps.map((app) => `<li>${appCard(app)}</li>`).join("\n    ");
+  return `<section class="wrap hero">
+  <p class="kicker mono">const role = "developer";</p>
+  <h1>I make <span class="roles" data-roles="${esc(roles.join(","))}">${esc(roles[0])}</span> people enjoy using<span class="caret" aria-hidden="true"></span></h1>
+  <p class="hero__lede">I'm Justin, a software developer. My latest app keeps score for Mexican Train dominoes and counts the pips with your phone's camera.</p>
+  ${socialLinks(site)}
+</section>
+
+<section class="apps" id="apps" aria-labelledby="apps-heading">
+  <div class="wrap">
+    <h2 class="label mono" id="apps-heading">apps</h2>
+  </div>
+  <ul class="scroller" role="list">
+    ${cards}
+  </ul>
+</section>`;
+}
+
+export function proseArticle(bodyHtml) {
+  return `<article class="wrap prose">\n${bodyHtml}\n</article>`;
+}

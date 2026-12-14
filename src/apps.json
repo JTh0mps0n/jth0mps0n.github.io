@@ -1,0 +1,17 @@
+[
+  {
+    "id": "mexican-train",
+    "name": "Mexican Train Scan & Score",
+    "tagline": "Score Mexican Train. The camera counts the pips.",
+    "platform": "iOS",
+    "icon": "/assets/img/apps/mexican-train/icon-256.png",
+    "iconLarge": "/assets/img/apps/mexican-train/icon-512.png",
+    "tint": "#FEE9AB",
+    "ink": "#1B2438",
+    "supportEmail": "justindthompson.dev@gmail.com",
+    "appStoreUrl": "",
+    "description": "Keep score for Mexican Train dominoes. Point the camera at your hand and the app counts the pips for you.",
+    "privacyDescription": "How Mexican Train Scan & Score handles your information.",
+    "privacyTitle": "Mexican Train Scan & Score privacy policy"
+  }
+]

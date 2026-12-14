@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { after, before, describe, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { filePathFor, renderSite, writeSite } from "../build.mjs";
+import { loadSite } from "../src/pages.mjs";
+
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const APP_ADS_LINE = "google.com, pub-7379095069323956, DIRECT, f08c47fec0942fa0";
+const REQUIRED_PATHS = ["/", "/404.html", "/apps/mexican-train/", "/apps/mexican-train/privacy/"];
+const ATTRIBUTE_LINKS = /(?:href|src)="([^"]+)"/g;
+const EXTERNAL = /^(?:https?:|mailto:|data:|#)/;
+
+function resolveLocal(outputDir, link) {
+  const path = link.split("#")[0].split("?")[0];
+  if (path === "") return null;
+  const candidates = [filePathFor(outputDir, path), join(REPO_ROOT, path)];
+  if (path.endsWith("/")) candidates.push(join(REPO_ROOT, path, "index.html"));
+  return candidates.find(existsSync) ?? null;
+}
+
+describe("built site", () => {
+  let outputDir;
+  let data;
+  let pages;
+
+  before(() => {
+    outputDir = mkdtempSync(join(tmpdir(), "site-"));
+    data = loadSite();
+    pages = renderSite(data, 2026);
+    writeSite(outputDir, pages);
+  });
+
+  after(() => rmSync(outputDir, { recursive: true, force: true }));
+
+  test("produces every required page", () => {
+    for (const path of REQUIRED_PATHS) {
+      assert.ok(existsSync(filePathFor(outputDir, path)), `missing page ${path}`);
+    }
+  });
+
+  test("every internal link and asset resolves to a file", () => {
+    for (const { path, html } of pages) {
+      for (const [, link] of html.matchAll(ATTRIBUTE_LINKS)) {
+        if (EXTERNAL.test(link)) continue;
+        assert.ok(resolveLocal(outputDir, link), `${path} links to missing ${link}`);
+      }
+    }
+  });
+
+  test("no page carries leftover front matter", () => {
+    for (const { path, html } of pages) assert.doesNotMatch(html, /<p>---|<p>layout:/, `${path} has front matter text`);
+  });
+
+  test("each page has a title, description and canonical address on the site", () => {
+    for (const { path, html } of pages) {
+      assert.match(html, /<title>[^<]+<\/title>/, `${path} title`);
+      assert.match(html, /<meta name="description" content="[^"]+">/, `${path} description`);
+      assert.ok(html.includes(`<link rel="canonical" href="${data.site.url}${path}">`), `${path} canonical`);
+    }
+  });
+
+  test("the home page lists every app as a card and loads the roles script", () => {
+    const home = readFileSync(filePathFor(outputDir, "/"), "utf8");
+    for (const app of data.apps) {
+      assert.ok(home.includes(`href="/apps/${app.id}/"`), `no card for ${app.id}`);
+    }
+    assert.ok(home.includes('src="/assets/js/roles.js"'));
+    assert.ok(home.includes(`data-roles="${data.site.heroRoles.join(",")}"`));
+  });
+
+  test("an app without a store URL shows a disabled button, and with one links to it", () => {
+    const [app] = data.apps;
+    const without = renderSite({ ...data, apps: [{ ...app, appStoreUrl: "" }] }).find((page) => page.path === `/apps/${app.id}/`);
+    assert.match(without.html, /button-disabled/);
+    const withUrl = renderSite({ ...data, apps: [{ ...app, appStoreUrl: "https://apps.apple.com/app/id1" }] }).find((page) => page.path === `/apps/${app.id}/`);
+    assert.match(withUrl.html, /href="https:\/\/apps\.apple\.com\/app\/id1"/);
+    assert.doesNotMatch(withUrl.html, /button-disabled/);
+  });
+
+  test("the LinkedIn link appears only when an address is configured", () => {
+    const home = (site) => renderSite({ ...data, site }).find((page) => page.path === "/").html;
+    assert.doesNotMatch(home({ ...data.site, linkedinUrl: "" }), /LinkedIn/);
+    assert.match(home({ ...data.site, linkedinUrl: "https://www.linkedin.com/in/example" }), /LinkedIn/);
+  });
+
+  test("the privacy policy keeps every sentence of its source", () => {
+    const source = readFileSync(join(REPO_ROOT, "src/content/mexican-train/privacy.md"), "utf8");
+    const html = readFileSync(filePathFor(outputDir, "/apps/mexican-train/privacy/"), "utf8");
+    const visible = html.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+    const sourceSentences = source
+      .replace(/\*\*/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/^#+\s+/gm, "")
+      .replace(/^-\s+/gm, "")
+      .split(/\n+/)
+      .map((line) => line.trim().replace(/\s+/g, " "))
+      .filter(Boolean);
+    for (const sentence of sourceSentences) assert.ok(visible.includes(sentence), `missing: ${sentence}`);
+  });
+
+  test("app-ads.txt is served from the repository root, unchanged", () => {
+    assert.equal(readFileSync(join(REPO_ROOT, "app-ads.txt"), "utf8").trim(), APP_ADS_LINE);
+  });
+});
