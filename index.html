@@ -1,0 +1,23 @@
+---
+layout: default
+title: Justin Thompson — apps and games
+scripts:
+  - /assets/js/roles.js
+---
+<section class="wrap hero">
+  <p class="kicker mono">const role = "developer";</p>
+  <h1>I make <span class="roles" data-roles="{{ site.hero_roles | join: ',' }}">{{ site.hero_roles.first }}</span> people enjoy using<span class="caret" aria-hidden="true"></span></h1>
+  <p class="hero__lede">I'm Justin, a software developer. My latest app keeps score for Mexican Train dominoes and counts the pips with your phone's camera.</p>
+  {% include social-links.html %}
+</section>
+
+<section class="apps" id="apps" aria-labelledby="apps-heading">
+  <div class="wrap">
+    <h2 class="label mono" id="apps-heading">apps</h2>
+  </div>
+  <ul class="scroller" role="list">
+    {%- for app in site.data.apps %}
+    <li>{% include app-card.html app=app %}</li>
+    {%- endfor %}
+  </ul>
+</section>

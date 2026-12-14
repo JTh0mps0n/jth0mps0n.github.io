@@ -1,0 +1,12 @@
+- id: mexican-train
+  name: "Mexican Train Scan & Score"
+  tagline: "Score Mexican Train. The camera counts the pips."
+  platform: iOS
+  icon: /assets/img/apps/mexican-train/icon-256.png
+  icon_large: /assets/img/apps/mexican-train/icon-512.png
+  tint: "#FEE9AB"
+  ink: "#1B2438"
+  page: /apps/mexican-train/
+  privacy: /apps/mexican-train/privacy/
+  support_email: justindthompson.dev@gmail.com
+  app_store_url: ""

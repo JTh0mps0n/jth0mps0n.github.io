@@ -1,0 +1,10 @@
+<a class="app-card" href="{{ include.app.page }}" style="--tint: {{ include.app.tint }}; --ink: {{ include.app.ink }};">
+  <span class="app-card__art">
+    <img src="{{ include.app.icon }}" width="112" height="112" alt="" loading="lazy">
+  </span>
+  <span class="app-card__body">
+    <strong class="app-card__name">{{ include.app.name | escape }}</strong>
+    <span class="app-card__tagline">{{ include.app.tagline | escape }}</span>
+    <span class="app-card__status mono">{% include app-status.html app=include.app %}</span>
+  </span>
+</a>
