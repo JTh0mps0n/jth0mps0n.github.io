@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign app = site.data.apps | where: "id", page.app | first %}
+<article class="wrap app-page">
+  <header class="app-hero">
+    <img class="app-hero__icon" src="{{ app.icon_large }}" width="144" height="144" alt="">
+    <div class="app-hero__text">
+      <p class="label mono">{% include app-status.html app=app %}</p>
+      <h1>{{ app.name | escape }}</h1>
+      <p class="app-hero__tagline">{{ app.tagline | escape }}</p>
+      <div class="app-hero__actions">
+        {%- if app.app_store_url != "" %}
+        <a class="button button-primary" href="{{ app.app_store_url }}">{% include icon.html name="apple" %} Download on the App Store</a>
+        {%- else %}
+        <span class="button button-disabled mono" aria-disabled="true">{% include icon.html name="apple" %} App Store &mdash; coming soon</span>
+        {%- endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <nav class="app-links mono" aria-label="{{ app.name | escape }} links">
+    <a href="{{ app.privacy }}">Privacy policy {% include icon.html name="arrow" %}</a>
+    <a href="mailto:{{ app.support_email }}">Support {% include icon.html name="arrow" %}</a>
+  </nav>
+</article>

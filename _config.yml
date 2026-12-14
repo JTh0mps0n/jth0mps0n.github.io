@@ -1,2 +1,18 @@
-theme: jekyll-theme-minimal
 title: Justin Thompson
+description: Apps and games by Justin Thompson, a software developer.
+url: https://jth0mps0n.github.io
+lang: en
+email: justindthompson.dev@gmail.com
+github_url: https://github.com/JTh0mps0n
+linkedin_url: ""
+
+hero_roles:
+  - apps
+  - games
+  - tools
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
