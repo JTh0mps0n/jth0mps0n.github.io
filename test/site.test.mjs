@@ -84,7 +84,8 @@ describe("built site", () => {
     const withClip = card({});
     assert.match(withClip, /<video class="app-card__video" src="\/assets\/video\/mexican-train\/demo\.mp4" poster="\/assets\/video\/mexican-train\/poster\.jpg" muted loop playsinline/);
     assert.ok(withClip.includes('src="/assets/js/app-cards.js"'));
-    assert.doesNotMatch(card({ demoVideo: "", demoPoster: "" }), /<video/);
+    assert.match(withClip, /class="app-card app-card--demo"/);
+    assert.doesNotMatch(card({ demoVideo: "", demoPoster: "" }), /<video|app-card--demo/);
   });
 
   test("an app without a store URL shows a disabled button, and with one links to it", () => {

@@ -54,7 +54,8 @@ function demoVideo(app) {
 }
 
 export function appCard(app) {
-  return `<a class="app-card" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};">
+  const modifier = app.demoVideo ? " app-card--demo" : "";
+  return `<a class="app-card${modifier}" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};">
   <span class="app-card__art">
     <img src="${esc(app.iconLarge)}" width="512" height="512" alt="" loading="lazy">${demoVideo(app)}
   </span>
