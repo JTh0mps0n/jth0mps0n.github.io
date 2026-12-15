@@ -67,8 +67,15 @@ describe("built site", () => {
     for (const app of data.apps) {
       assert.ok(home.includes(`href="/apps/${app.id}/"`), `no card for ${app.id}`);
     }
-    assert.ok(home.includes('src="/assets/js/roles.js"'));
+    assert.ok(home.includes('<script type="module" src="/assets/js/roles.js"></script>'));
     assert.ok(home.includes(`data-roles="${data.site.heroRoles.join(",")}"`));
+  });
+
+  test("the hero heading reads as one sentence to screen readers while the word is typed", () => {
+    const home = readFileSync(filePathFor(outputDir, "/"), "utf8");
+    assert.match(home, /<h1 aria-label="I make apps, games and tools">/);
+    assert.match(home, /class="roles"[^>]*aria-hidden="true"/);
+    assert.doesNotMatch(home, /people enjoy using/);
   });
 
   test("an app without a store URL shows a disabled button, and with one links to it", () => {

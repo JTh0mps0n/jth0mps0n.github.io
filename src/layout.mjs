@@ -13,7 +13,7 @@ export function renderDocument({ site, page, body, year }) {
   const title = esc(documentTitle(site, page));
   const description = esc(page.description ?? site.description);
   const canonical = esc(site.url + page.path);
-  const scripts = (page.scripts ?? []).map((src) => `\n  <script src="${esc(src)}" defer></script>`).join("");
+  const scripts = (page.scripts ?? []).map((src) => `\n  <script type="module" src="${esc(src)}"></script>`).join("");
 
   return `<!doctype html>
 <!-- ${GENERATED_NOTICE} -->

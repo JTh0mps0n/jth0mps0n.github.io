@@ -93,12 +93,17 @@ export function appPage(app, descriptionHtml) {
 </article>`;
 }
 
+export function spokenList(items) {
+  if (items.length < 2) return items.join("");
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+}
+
 export function homePage(site, apps) {
   const roles = site.heroRoles;
   const cards = apps.map((app) => `<li>${appCard(app)}</li>`).join("\n    ");
   return `<section class="wrap hero">
   <p class="kicker mono">const role = "developer";</p>
-  <h1>I make <span class="roles" data-roles="${esc(roles.join(","))}">${esc(roles[0])}</span> people enjoy using<span class="caret" aria-hidden="true"></span></h1>
+  <h1 aria-label="I make ${esc(spokenList(roles))}">I make <span class="roles" data-roles="${esc(roles.join(","))}" aria-hidden="true">${esc(roles[0])}</span><span class="caret" aria-hidden="true"></span></h1>
   <p class="hero__lede">I'm Justin, a software developer. My latest app keeps score for Mexican Train dominoes and counts the pips with your phone's camera.</p>
   ${socialLinks(site)}
 </section>
