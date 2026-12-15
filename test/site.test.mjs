@@ -10,7 +10,7 @@ import { loadSite } from "../src/pages.mjs";
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const APP_ADS_LINE = "google.com, pub-7379095069323956, DIRECT, f08c47fec0942fa0";
 const REQUIRED_PATHS = ["/", "/404.html", "/apps/mexican-train/", "/apps/mexican-train/privacy/"];
-const ATTRIBUTE_LINKS = /(?:href|src)="([^"]+)"/g;
+const ATTRIBUTE_LINKS = /(?:href|src|poster)="([^"]+)"/g;
 const EXTERNAL = /^(?:https?:|mailto:|data:|#)/;
 
 function resolveLocal(outputDir, link) {
@@ -76,6 +76,15 @@ describe("built site", () => {
     assert.match(home, /<h1 aria-label="I make apps, games and tools">/);
     assert.match(home, /class="roles"[^>]*aria-hidden="true"/);
     assert.doesNotMatch(home, /people enjoy using/);
+  });
+
+  test("an app card plays its demo clip only when the app has one", () => {
+    const [app] = data.apps;
+    const card = (override) => renderSite({ ...data, apps: [{ ...app, ...override }] }).find((page) => page.path === "/").html;
+    const withClip = card({});
+    assert.match(withClip, /<video class="app-card__video" src="\/assets\/video\/mexican-train\/demo\.mp4" poster="\/assets\/video\/mexican-train\/poster\.jpg" muted loop playsinline/);
+    assert.ok(withClip.includes('src="/assets/js/app-cards.js"'));
+    assert.doesNotMatch(card({ demoVideo: "", demoPoster: "" }), /<video/);
   });
 
   test("an app without a store URL shows a disabled button, and with one links to it", () => {

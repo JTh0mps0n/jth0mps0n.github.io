@@ -34,7 +34,7 @@ Run `npm run build` and `npm test` before opening a PR and again before merging 
 
 ## Adding an app
 
-1. Add the icon at `assets/img/apps/<id>/icon-256.png` and `icon-512.png`.
+1. Add the icon at `assets/img/apps/<id>/icon-512.png`, and optionally a short demo clip and poster under `assets/video/<id>/` (the card plays it on hover; set `demoVideo` and `demoPoster` in `src/apps.json`).
 2. Add an entry to `src/apps.json`. Leave `appStoreUrl` empty until the listing is live; the page and card then say "coming soon".
 3. Add `src/content/<id>/description.md` and `src/content/<id>/privacy.md`.
 4. `npm run build`, then `npm test`.

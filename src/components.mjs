@@ -48,10 +48,15 @@ export function footer(site) {
 </footer>`;
 }
 
+function demoVideo(app) {
+  if (!app.demoVideo) return "";
+  return `\n    <video class="app-card__video" src="${esc(app.demoVideo)}" poster="${esc(app.demoPoster)}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
+}
+
 export function appCard(app) {
   return `<a class="app-card" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};">
   <span class="app-card__art">
-    <img src="${esc(app.icon)}" width="112" height="112" alt="" loading="lazy">
+    <img src="${esc(app.iconLarge)}" width="512" height="512" alt="" loading="lazy">${demoVideo(app)}
   </span>
   <span class="app-card__body">
     <strong class="app-card__name">${esc(app.name)}</strong>

@@ -5,7 +5,7 @@ import { appPage, appPath, homePage, privacyPath, proseArticle } from "./compone
 import { markdownToHtml } from "./markdown.mjs";
 
 const SOURCE_DIR = dirname(fileURLToPath(import.meta.url));
-const ROLES_SCRIPT = "/assets/js/roles.js";
+const HOME_SCRIPTS = ["/assets/js/roles.js", "/assets/js/app-cards.js"];
 const NOT_FOUND_BODY = "# Page not found\n\nThat address doesn't lead anywhere. Head back to the [home page](/).";
 
 function readJson(name) {
@@ -39,7 +39,7 @@ function appPages(app) {
 
 export function buildPages({ site, apps }) {
   return [
-    { path: "/", title: site.homeTitle, scripts: [ROLES_SCRIPT], body: homePage(site, apps) },
+    { path: "/", title: site.homeTitle, scripts: HOME_SCRIPTS, body: homePage(site, apps) },
     ...apps.flatMap(appPages),
     { path: "/404.html", title: "Page not found", body: proseArticle(markdownToHtml(NOT_FOUND_BODY)) },
   ];
