@@ -29,7 +29,7 @@ describe("built site", () => {
   before(() => {
     outputDir = mkdtempSync(join(tmpdir(), "site-"));
     data = loadSite();
-    pages = renderSite(data, 2026);
+    pages = renderSite(data);
     writeSite(outputDir, pages);
   });
 
@@ -68,7 +68,7 @@ describe("built site", () => {
       assert.ok(home.includes(`href="/apps/${app.id}/"`), `no card for ${app.id}`);
     }
     assert.ok(home.includes('<script type="module" src="/assets/js/roles.js"></script>'));
-    assert.ok(home.includes(`data-roles="${data.site.heroRoles.join(",")}"`));
+    assert.ok(home.includes(`data-roles="${data.site.home.roles.join(",")}"`));
   });
 
   test("the hero heading reads as one sentence to screen readers while the word is typed", () => {

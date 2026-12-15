@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { appCard, appPage, appPath, homePage, privacyPath, proseArticle } from "./components.mjs";
+import { appPage, appPath, homePage, privacyPath, proseArticle } from "./components.mjs";
 import { markdownToHtml } from "./markdown.mjs";
 
 const SOURCE_DIR = dirname(fileURLToPath(import.meta.url));
@@ -44,5 +44,3 @@ export function buildPages({ site, apps }) {
     { path: "/404.html", title: "Page not found", body: proseArticle(markdownToHtml(NOT_FOUND_BODY)) },
   ];
 }
-
-export { appCard };

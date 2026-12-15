@@ -9,7 +9,7 @@ export function documentTitle(site, page) {
   return page.path === "/" ? page.title : `${page.title} · ${site.title}`;
 }
 
-export function renderDocument({ site, page, body, year }) {
+export function renderDocument({ site, page, body }) {
   const title = esc(documentTitle(site, page));
   const description = esc(page.description ?? site.description);
   const canonical = esc(site.url + page.path);
@@ -40,7 +40,7 @@ export function renderDocument({ site, page, body, year }) {
   <main id="main">
     ${body}
   </main>
-  ${footer(site, year)}${scripts}
+  ${footer(site)}${scripts}
 </body>
 </html>
 `;

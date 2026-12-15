@@ -7,10 +7,10 @@ import { renderDocument } from "./src/layout.mjs";
 const REPO_ROOT = dirname(fileURLToPath(import.meta.url));
 const GENERATED_PATHS = ["index.html", "404.html", "apps"];
 
-export function renderSite({ site, apps }, year = new Date().getFullYear()) {
+export function renderSite({ site, apps }) {
   return buildPages({ site, apps }).map((page) => ({
     path: page.path,
-    html: renderDocument({ site, page, body: page.body, year }),
+    html: renderDocument({ site, page, body: page.body }),
   }));
 }
 

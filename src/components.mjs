@@ -39,11 +39,11 @@ export function socialLinks(site) {
   return `<ul class="social-links mono" role="list">\n  ${items}\n</ul>`;
 }
 
-export function footer(site, year) {
+export function footer(site) {
   return `<footer class="site-footer">
   <div class="wrap site-footer__inner">
     ${socialLinks(site)}
-    <p class="mono site-footer__copy">&copy; ${year} ${esc(site.title)}</p>
+    <p class="mono site-footer__copy">&copy; ${site.copyrightYear} ${esc(site.title)}</p>
   </div>
 </footer>`;
 }
@@ -99,18 +99,18 @@ export function spokenList(items) {
 }
 
 export function homePage(site, apps) {
-  const roles = site.heroRoles;
+  const { kicker, headlineLead, roles, lede, appsHeading } = site.home;
   const cards = apps.map((app) => `<li>${appCard(app)}</li>`).join("\n    ");
   return `<section class="wrap hero">
-  <p class="kicker mono">const role = "developer";</p>
-  <h1 aria-label="I make ${esc(spokenList(roles))}">I make <span class="roles" data-roles="${esc(roles.join(","))}" aria-hidden="true">${esc(roles[0])}</span><span class="caret" aria-hidden="true"></span></h1>
-  <p class="hero__lede">I'm Justin, a software developer. My latest app keeps score for Mexican Train dominoes and counts the pips with your phone's camera.</p>
+  <p class="kicker mono">${esc(kicker)}</p>
+  <h1 aria-label="${esc(headlineLead)} ${esc(spokenList(roles))}">${esc(headlineLead)} <span class="roles" data-roles="${esc(roles.join(","))}" aria-hidden="true">${esc(roles[0])}</span><span class="caret" aria-hidden="true"></span></h1>
+  <p class="hero__lede">${esc(lede)}</p>
   ${socialLinks(site)}
 </section>
 
 <section class="apps" id="apps" aria-labelledby="apps-heading">
   <div class="wrap">
-    <h2 class="label mono" id="apps-heading">apps</h2>
+    <h2 class="label mono" id="apps-heading">${esc(appsHeading)}</h2>
   </div>
   <ul class="scroller" role="list">
     ${cards}
