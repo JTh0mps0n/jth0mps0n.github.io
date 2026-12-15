@@ -6,9 +6,10 @@ Justin Thompson's developer site, served with GitHub Pages: a home page, a page 
 
 | Path | What it is |
 |---|---|
-| `src/site.json`, `src/apps.json` | Site details and the list of apps |
+| `src/site.json`, `src/apps.json` | Home page text, site details and the list of apps |
 | `src/content/<app>/` | An app's description and privacy policy, as Markdown |
 | `src/*.mjs`, `build.mjs` | The page generator |
+| `dev.mjs` | Preview server that rebuilds and reloads the browser (`npm run dev`) |
 | `index.html`, `404.html`, `apps/` | Generated pages; do not edit by hand |
 | `assets/` | Stylesheet, scripts, self-hosted fonts, app icons |
 | `app-ads.txt` | Served as-is at the site root for AdMob |

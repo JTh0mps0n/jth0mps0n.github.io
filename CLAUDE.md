@@ -5,18 +5,27 @@ Justin Thompson's developer site, served from the root of `main` by GitHub Pages
 ## Build
 
 ```
+npm run dev          # preview at http://127.0.0.1:8127; rebuilds and reloads the browser when src/ or assets/ change
 npm run build        # regenerate index.html, 404.html and apps/ from src/
-npm run serve        # preview at http://127.0.0.1:8127
 ```
 
-Never edit `index.html`, `404.html` or anything under `apps/` by hand; edit `src/` and rebuild. Commit the generated files with their sources. Static files (`assets/`, `app-ads.txt`, `.nojekyll`) are edited directly.
+Never edit `index.html`, `404.html` or anything under `apps/` by hand; edit `src/` and rebuild. Commit the generated files with their sources; `npm test` fails if they are stale. Static files (`assets/`, `app-ads.txt`, `.nojekyll`) are edited directly.
+
+## Where the text lives
+
+| Text | File |
+|---|---|
+| Home page headline, typed words, intro, section label; header links; footer year; contact links | `src/site.json` |
+| App name, tagline, card colors, store link | `src/apps.json` |
+| An app's page body and privacy policy | `src/content/<id>/description.md` and `privacy.md` |
+| Markup and layout | `src/components.mjs`, `src/layout.mjs`, `assets/css/site.css` |
 
 There is no CI build: GitHub Actions minutes are limited, so the build and tests run locally. Moving them into a workflow is tracked in the backlog.
 
 ## Test
 
 ```
-npm test             # markdown converter, built pages, links and assets, privacy policy text, app-ads.txt
+npm test             # markdown converter, typing timing, dev server helpers, built pages, links and assets, committed pages up to date, privacy policy text, app-ads.txt
 ```
 
 ## Checks run locally
@@ -41,4 +50,4 @@ Keep `app-ads.txt` at the root and each app's privacy policy at `/apps/<id>/priv
 - **Spec location**: none
 - **Standards**: none
 - **Isolation**: branch; one `feature/<slug>` or `fix/<slug>` branch per story in the main checkout
-- **Hands-on**: `npm run build && npm run serve`, then open the page on desktop and at phone width, in light and dark
+- **Hands-on**: `npm run dev`, then open the page on desktop and at phone width, in light and dark
