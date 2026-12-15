@@ -3,8 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "node dev.mjs",
     "build": "node build.mjs",
-    "test": "node --test \"test/*.test.mjs\"",
-    "serve": "python3 -m http.server 8127 --bind 127.0.0.1"
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

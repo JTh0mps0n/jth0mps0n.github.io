@@ -1,0 +1,46 @@
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { test } from "node:test";
+import { contentTypeFor, injectReloadScript, resolveRequestFile } from "../dev.mjs";
+
+const ROOT = "/site";
+
+test("the root and directory addresses map to their index page", () => {
+  assert.equal(resolveRequestFile(ROOT, "/"), join(ROOT, "index.html"));
+  assert.equal(resolveRequestFile(ROOT, "/apps/mexican-train/"), join(ROOT, "apps/mexican-train/index.html"));
+});
+
+test("a file address maps to that file and ignores the query and fragment", () => {
+  assert.equal(resolveRequestFile(ROOT, "/assets/css/site.css?v=2#x"), join(ROOT, "assets/css/site.css"));
+});
+
+test("paths that climb out of the root are refused", () => {
+  assert.equal(resolveRequestFile(ROOT, "/../secret"), null);
+  assert.equal(resolveRequestFile(ROOT, "/assets/../../secret"), null);
+  assert.equal(resolveRequestFile(ROOT, "/%2e%2e/secret"), null);
+});
+
+test("hidden files and folders such as .git are refused", () => {
+  assert.equal(resolveRequestFile(ROOT, "/.git/config"), null);
+  assert.equal(resolveRequestFile(ROOT, "/apps/.env"), null);
+});
+
+test("a malformed escape sequence is refused instead of throwing", () => {
+  assert.equal(resolveRequestFile(ROOT, "/%E0%A4%A"), null);
+});
+
+test("content types come from the extension, with a safe fallback", () => {
+  assert.equal(contentTypeFor("a.css"), "text/css; charset=utf-8");
+  assert.equal(contentTypeFor("A.WOFF2"), "font/woff2");
+  assert.equal(contentTypeFor("app-ads.txt"), "text/plain; charset=utf-8");
+  assert.equal(contentTypeFor("mystery.xyz"), "application/octet-stream");
+});
+
+test("the reload script is added just before the closing body tag", () => {
+  const injected = injectReloadScript("<html><body><p>hi</p></body></html>");
+  assert.match(injected, /<p>hi<\/p><script>new EventSource\("\/__reload"\)[^<]*<\/script>\n<\/body><\/html>$/);
+});
+
+test("a page without a body tag still receives the reload script", () => {
+  assert.match(injectReloadScript("<p>hi</p>"), /<p>hi<\/p><script>/);
+});
