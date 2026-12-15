@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { test } from "node:test";
-import { contentTypeFor, injectReloadScript, resolveRequestFile } from "../dev.mjs";
+import { contentTypeFor, injectReloadScript, parseRange, resolveRequestFile } from "../dev.mjs";
 
 const ROOT = "/site";
 
@@ -43,4 +43,26 @@ test("the reload script is added just before the closing body tag", () => {
 
 test("a page without a body tag still receives the reload script", () => {
   assert.match(injectReloadScript("<p>hi</p>"), /<p>hi<\/p><script>/);
+});
+
+test("a byte range is read as start and end, clamped to the file size", () => {
+  assert.deepEqual(parseRange("bytes=0-99", 1000), { start: 0, end: 99 });
+  assert.deepEqual(parseRange("bytes=900-5000", 1000), { start: 900, end: 999 });
+});
+
+test("an open-ended range runs to the end of the file", () => {
+  assert.deepEqual(parseRange("bytes=0-", 1000), { start: 0, end: 999 });
+});
+
+test("a suffix range asks for the last bytes", () => {
+  assert.deepEqual(parseRange("bytes=-100", 1000), { start: 900, end: 999 });
+  assert.deepEqual(parseRange("bytes=-5000", 1000), { start: 0, end: 999 });
+});
+
+test("missing, malformed or unsatisfiable ranges give nothing", () => {
+  assert.equal(parseRange(undefined, 1000), null);
+  assert.equal(parseRange("items=0-5", 1000), null);
+  assert.equal(parseRange("bytes=-", 1000), null);
+  assert.equal(parseRange("bytes=1000-1200", 1000), null);
+  assert.equal(parseRange("bytes=50-10", 1000), null);
 });

@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { existsSync, readFileSync, statSync, watch } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync, watch } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -50,6 +50,16 @@ export function resolveRequestFile(root, urlPath) {
   return file;
 }
 
+export function parseRange(header, size) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header ?? "");
+  if (!match || (match[1] === "" && match[2] === "")) return null;
+
+  const suffixLength = match[1] === "" ? Number(match[2]) : null;
+  const start = suffixLength === null ? Number(match[1]) : Math.max(size - suffixLength, 0);
+  const end = suffixLength !== null || match[2] === "" ? size - 1 : Math.min(Number(match[2]), size - 1);
+  return start <= end && start < size ? { start, end } : null;
+}
+
 export function injectReloadScript(html) {
   return html.includes("</body>") ? html.replace("</body>", `${RELOAD_SNIPPET}\n</body>`) : html + RELOAD_SNIPPET;
 }
@@ -98,9 +108,29 @@ function startServer(port) {
       return;
     }
 
-    response.writeHead(200, headers);
-    const content = readFileSync(file);
-    response.end(extname(file) === ".html" ? injectReloadScript(content.toString("utf8")) : content);
+    if (extname(file) === ".html") {
+      response.writeHead(200, headers);
+      response.end(injectReloadScript(readFileSync(file, "utf8")));
+      return;
+    }
+
+    const size = statSync(file).size;
+    const requested = request.headers.range;
+    const range = parseRange(requested, size);
+    if (requested && !range) {
+      response.writeHead(416, { ...headers, "Content-Range": `bytes */${size}` });
+      response.end();
+      return;
+    }
+
+    const bounds = range ?? { start: 0, end: size - 1 };
+    response.writeHead(range ? 206 : 200, {
+      ...headers,
+      "Accept-Ranges": "bytes",
+      "Content-Length": bounds.end - bounds.start + 1,
+      ...(range && { "Content-Range": `bytes ${bounds.start}-${bounds.end}/${size}` }),
+    });
+    createReadStream(file, bounds).pipe(response);
   });
 
   server.listen(port, HOST, () => console.log(`Serving http://${HOST}:${port} (rebuilds and reloads on changes to ${WATCHED_DIRECTORIES.join(", ")})`));
