@@ -62,7 +62,8 @@ function phoneArt(app) {
 export function appCard(app) {
   const modifier = app.demoVideo ? " app-card--demo" : "";
   const art = app.demoVideo ? phoneArt(app) : "";
-  return `<a class="app-card${modifier}" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};">
+  const screenColor = app.demoBackground ? ` --screen: ${esc(app.demoBackground)};` : "";
+  return `<a class="app-card${modifier}" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};${screenColor}">
   <span class="app-card__body">
     <img class="app-card__icon" src="${esc(app.iconLarge)}" width="72" height="72" alt="" loading="lazy">
     <strong class="app-card__name">${esc(app.name)}</strong>

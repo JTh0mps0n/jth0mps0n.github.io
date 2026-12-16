@@ -13,6 +13,7 @@
     "privacyDescription": "How Mexican Train Scan & Score handles your information.",
     "privacyTitle": "Mexican Train Scan & Score privacy policy",
     "demoVideo": "/assets/video/mexican-train/demo.mp4",
-    "demoPoster": "/assets/video/mexican-train/poster.jpg"
+    "demoPoster": "/assets/video/mexican-train/poster.jpg",
+    "demoBackground": "#FDE7A1"
   }
 ]

@@ -85,6 +85,7 @@ describe("built site", () => {
     assert.match(withClip, /<span class="phone">[\s\S]*<video class="phone__video" src="\/assets\/video\/mexican-train\/demo\.mp4" poster="\/assets\/video\/mexican-train\/poster\.jpg" muted loop playsinline/);
     assert.ok(withClip.includes('src="/assets/js/app-cards.js"'));
     assert.match(withClip, /class="app-card app-card--demo"/);
+    assert.match(withClip, /--screen: #FDE7A1;/);
     assert.match(withClip, /<li class="scroller__item scroller__item--wide">/);
     assert.doesNotMatch(card({ demoVideo: "", demoPoster: "" }), /<video|app-card--demo|scroller__item--wide/);
   });
