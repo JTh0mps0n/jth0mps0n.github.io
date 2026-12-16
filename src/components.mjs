@@ -48,22 +48,27 @@ export function footer(site) {
 </footer>`;
 }
 
-function demoVideo(app) {
-  if (!app.demoVideo) return "";
-  return `\n    <video class="app-card__video" src="${esc(app.demoVideo)}" poster="${esc(app.demoPoster)}" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
+function phoneArt(app) {
+  return `
+  <span class="app-card__art" aria-hidden="true">
+    <span class="phone">
+      <span class="phone__screen">
+        <video class="phone__video" src="${esc(app.demoVideo)}" poster="${esc(app.demoPoster)}" muted loop playsinline preload="metadata" tabindex="-1"></video>
+      </span>
+    </span>
+  </span>`;
 }
 
 export function appCard(app) {
   const modifier = app.demoVideo ? " app-card--demo" : "";
+  const art = app.demoVideo ? phoneArt(app) : "";
   return `<a class="app-card${modifier}" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};">
-  <span class="app-card__art">
-    <img src="${esc(app.iconLarge)}" width="512" height="512" alt="" loading="lazy">${demoVideo(app)}
-  </span>
   <span class="app-card__body">
+    <img class="app-card__icon" src="${esc(app.iconLarge)}" width="72" height="72" alt="" loading="lazy">
     <strong class="app-card__name">${esc(app.name)}</strong>
     <span class="app-card__tagline">${esc(app.tagline)}</span>
     <span class="app-card__status mono">${appStatus(app)}</span>
-  </span>
+  </span>${art}
 </a>`;
 }
 
@@ -106,7 +111,7 @@ export function spokenList(items) {
 
 export function homePage(site, apps) {
   const { kicker, headlineLead, roles, lede, appsHeading } = site.home;
-  const cards = apps.map((app) => `<li>${appCard(app)}</li>`).join("\n    ");
+  const cards = apps.map((app) => `<li class="scroller__item${app.demoVideo ? " scroller__item--wide" : ""}">${appCard(app)}</li>`).join("\n    ");
   return `<section class="wrap hero">
   <p class="kicker mono">${esc(kicker)}</p>
   <h1 aria-label="${esc(headlineLead)} ${esc(spokenList(roles))}">${esc(headlineLead)} <span class="roles" data-roles="${esc(roles.join(","))}" aria-hidden="true">${esc(roles[0])}</span><span class="caret" aria-hidden="true"></span></h1>

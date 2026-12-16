@@ -82,10 +82,11 @@ describe("built site", () => {
     const [app] = data.apps;
     const card = (override) => renderSite({ ...data, apps: [{ ...app, ...override }] }).find((page) => page.path === "/").html;
     const withClip = card({});
-    assert.match(withClip, /<video class="app-card__video" src="\/assets\/video\/mexican-train\/demo\.mp4" poster="\/assets\/video\/mexican-train\/poster\.jpg" muted loop playsinline/);
+    assert.match(withClip, /<span class="phone">[\s\S]*<video class="phone__video" src="\/assets\/video\/mexican-train\/demo\.mp4" poster="\/assets\/video\/mexican-train\/poster\.jpg" muted loop playsinline/);
     assert.ok(withClip.includes('src="/assets/js/app-cards.js"'));
     assert.match(withClip, /class="app-card app-card--demo"/);
-    assert.doesNotMatch(card({ demoVideo: "", demoPoster: "" }), /<video|app-card--demo/);
+    assert.match(withClip, /<li class="scroller__item scroller__item--wide">/);
+    assert.doesNotMatch(card({ demoVideo: "", demoPoster: "" }), /<video|app-card--demo|scroller__item--wide/);
   });
 
   test("an app without a store URL shows a disabled button, and with one links to it", () => {

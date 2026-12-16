@@ -1,5 +1,5 @@
 const CARD_SELECTOR = ".app-card";
-const VIDEO_SELECTOR = ".app-card__video";
+const VIDEO_SELECTOR = ".phone__video";
 const PLAYING_CLASS = "is-playing";
 const HOVER_QUERY = "(hover: hover)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -14,6 +14,7 @@ export function startDemo(card, video) {
 export function stopDemo(card, video) {
   card.classList.remove(PLAYING_CLASS);
   video.pause();
+  video.currentTime = 0;
 }
 
 function wireCard(card) {

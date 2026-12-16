@@ -25,7 +25,10 @@ test("stopping the demo pauses the clip and clears the playing mark", () => {
   const video = fakeVideo();
   startDemo(card, video);
   stopDemo(card, video);
+  video.currentTime = 12;
+  stopDemo(card, video);
   assert.equal(video.paused, true);
+  assert.equal(video.currentTime, 0);
   assert.ok(!card.classes.has("is-playing"));
 });
 
