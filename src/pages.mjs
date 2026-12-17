@@ -37,23 +37,23 @@ export function loadSite() {
 
 function appPages(app) {
   const theme = THEMES[app.theme] ?? {};
+  const themed = { scripts: theme.scripts, styles: theme.styles, bodyClass: theme.bodyClass, themeColor: theme.themeColor };
   const appScripts = app.demoVideo ? [CAROUSEL_SCRIPT, DEMO_SCRIPT] : [CAROUSEL_SCRIPT];
   return [
     {
       path: appPath(app),
       title: app.name,
       description: app.description,
+      ...themed,
       scripts: [...appScripts, ...(theme.scripts ?? [])],
-      styles: theme.styles,
-      bodyClass: theme.bodyClass,
-      themeColor: theme.themeColor,
       body: appPage(app, readPageContent(app.id), { decorated: theme.decorated }),
     },
     {
       path: privacyPath(app),
       title: app.privacyTitle,
       description: app.privacyDescription,
-      body: proseArticle(markdownToHtml(readContent(app.id, "privacy.md"))),
+      ...themed,
+      body: proseArticle(markdownToHtml(readContent(app.id, "privacy.md")), app),
     },
   ];
 }

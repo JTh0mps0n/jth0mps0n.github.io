@@ -170,6 +170,7 @@ export function appPage(app, content, { decorated = false } = {}) {
   ${dataNote(app, content.data)}
   <nav class="app-links mono" aria-label="${esc(app.name)} links">
     <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
+    <a href="${esc(app.feedbackUrl)}">Feedback ${icon("arrow")}</a>
     <a href="mailto:${esc(app.supportEmail)}">Support ${icon("arrow")}</a>
   </nav>
 </article>`;
@@ -200,6 +201,8 @@ export function homePage(site, apps) {
 </section>`;
 }
 
-export function proseArticle(bodyHtml) {
-  return `<article class="wrap prose">\n${bodyHtml}\n</article>`;
+export function proseArticle(bodyHtml, app) {
+  if (!app) return `<article class="wrap prose">\n${bodyHtml}\n</article>`;
+  const back = `<a class="prose__back mono" href="${appPath(app)}">${icon("arrow-left")} ${esc(app.name)}</a>`;
+  return `<article class="wrap prose prose--app">\n${back}\n${bodyHtml}\n</article>`;
 }

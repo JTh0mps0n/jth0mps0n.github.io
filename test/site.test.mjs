@@ -149,8 +149,23 @@ describe("built site", () => {
     assert.ok(html.includes('class="domino-scatter"'));
   });
 
+  test("the privacy policy shares the app's theme and links back to the app page", () => {
+    const [app] = data.apps;
+    const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/privacy/`), "utf8");
+    assert.match(html, /<body class="theme-dominoes">/);
+    assert.ok(html.includes('<link rel="stylesheet" href="/assets/css/theme-dominoes.css">'));
+    assert.ok(html.includes('src="/assets/js/domino-train.js"'));
+    assert.match(html, new RegExp(`<a class="prose__back mono" href="/apps/${app.id}/">`));
+  });
+
+  test("the app page links to the feedback form", () => {
+    const [app] = data.apps;
+    const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
+    assert.ok(html.includes(`<a href="${app.feedbackUrl}">Feedback`));
+  });
+
   test("pages without a theme keep the site's own look", () => {
-    for (const path of ["/", "/apps/mexican-train/privacy/", "/404.html"]) {
+    for (const path of ["/", "/404.html"]) {
       const html = readFileSync(filePathFor(outputDir, path), "utf8");
       assert.match(html, /<body>/, path);
       assert.ok(!html.includes("theme-dominoes"), path);
