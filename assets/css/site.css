@@ -163,8 +163,8 @@ img { max-width: 100%; height: auto; }
 
 .screen-frame { flex: none; width: 190px; border: 7px solid var(--ink); border-radius: 30px; background: var(--ink); overflow: hidden; box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.6); }
 .screen-frame img { display: block; width: 100%; aspect-ratio: 1179 / 2556; object-fit: cover; object-position: top; border-radius: 23px; }
-.screen-art { flex: none; width: 190px; border-radius: 22px; overflow: hidden; background: var(--ink); box-shadow: 0 24px 40px -22px rgb(0 0 0 / 0.6); }
-.screen-art img { display: block; width: 100%; height: auto; }
+.screen-art { flex: none; width: 190px; }
+.screen-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 22px rgb(0 0 0 / 0.28)); }
 
 .app-carousel__track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
 .app-carousel__track::-webkit-scrollbar { display: none; }

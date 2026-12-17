@@ -84,9 +84,12 @@ function storeButton(app) {
   return `<span class="button button-disabled mono" aria-disabled="true">${icon("apple")} App Store &mdash; coming soon</span>`;
 }
 
+const FRAMED_SCREEN = { className: "screen-frame", extension: "jpg", height: 954 };
+const CUTOUT_ART = { className: "screen-art", extension: "webp", height: 632 };
+
 function screenFrame(app, { image, framed = true }) {
-  const className = framed ? "screen-frame" : "screen-art";
-  return `<div class="${className}"><img src="/assets/img/apps/${esc(app.id)}/screens/${esc(image)}.jpg" alt="" width="440" height="${framed ? 954 : 632}" loading="lazy"></div>`;
+  const { className, extension, height } = framed ? FRAMED_SCREEN : CUTOUT_ART;
+  return `<div class="${className}"><img src="/assets/img/apps/${esc(app.id)}/screens/${esc(image)}.${extension}" alt="" width="440" height="${height}" loading="lazy"></div>`;
 }
 
 function pad(number) {

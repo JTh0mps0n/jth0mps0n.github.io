@@ -122,8 +122,9 @@ describe("built site", () => {
     features.items.forEach((item, index) => {
       assert.ok(html.includes(`aria-label="${index + 1} of ${total}"`), `slide ${index + 1} label`);
       assert.ok(html.includes(`<h3>${escapeHtml(item.title)}</h3>`), `slide title: ${item.title}`);
-      assert.ok(html.includes(`/assets/img/apps/${app.id}/screens/${item.image}.jpg`), `slide image: ${item.image}`);
-      assert.ok(existsSync(join(REPO_ROOT, "assets/img/apps", app.id, "screens", `${item.image}.jpg`)), `image file: ${item.image}`);
+      const extension = item.framed === false ? "webp" : "jpg";
+      assert.ok(html.includes(`/assets/img/apps/${app.id}/screens/${item.image}.${extension}`), `slide image: ${item.image}`);
+      assert.ok(existsSync(join(REPO_ROOT, "assets/img/apps", app.id, "screens", `${item.image}.${extension}`)), `image file: ${item.image}`);
     });
     assert.ok(html.includes("01 / 06"), "count is zero-padded");
     assert.match(html, /<div class="app-carousel__bar" hidden>/);
@@ -133,7 +134,7 @@ describe("built site", () => {
   test("a feature without a phone frame is shown as plain art", () => {
     const [app] = data.apps;
     const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
-    assert.match(html, /<div class="screen-art"><img src="[^"]*history\.jpg"/);
+    assert.match(html, /<div class="screen-art"><img src="[^"]*history\.webp"/);
     assert.match(html, /<div class="screen-frame"><img src="[^"]*scan\.jpg"/);
   });
 
