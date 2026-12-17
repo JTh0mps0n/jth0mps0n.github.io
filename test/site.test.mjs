@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { filePathFor, renderSite, writeSite } from "../build.mjs";
+import { escapeHtml } from "../src/html.mjs";
 import { loadSite } from "../src/pages.mjs";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -99,15 +100,41 @@ describe("built site", () => {
     assert.doesNotMatch(withUrl.html, /button-disabled/);
   });
 
-  test("the app page is a spec sheet: features, a free-vs-unlock table and a data note with the privacy link", () => {
+  test("the app page shows the description and specs, a feature carousel, the free-vs-unlock table and a data note", () => {
     const [app] = data.apps;
     const content = JSON.parse(readFileSync(join(REPO_ROOT, `src/content/${app.id}/page.json`), "utf8"));
     const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
-    for (const item of content.features.items) assert.ok(html.includes(item.replaceAll("'", "&#39;")), `feature missing: ${item}`);
+    assert.match(html, /<h1>Mexican Train Scan &amp; Score<\/h1>/);
+    assert.ok(html.includes(escapeHtml(app.description)), "description missing");
+    for (const spec of content.specs) assert.ok(html.includes(`<dt>${spec.label}</dt><dd>${escapeHtml(spec.value)}</dd>`), `spec missing: ${spec.label}`);
     for (const column of content.plans.columns) assert.match(html, new RegExp(`<th scope="col">${column}</th>`));
     for (const row of content.plans.rows) assert.match(html, new RegExp(`<th scope="row">${row.label}</th>`));
     assert.match(html, /<section class="app-block" aria-labelledby="app-data">[\s\S]*href="\/apps\/mexican-train\/privacy\/"/);
-    assert.match(html, /<h1>Mexican Train Scan &amp; Score<\/h1>/);
+  });
+
+  test("the feature carousel has one labelled slide per feature, with its screen and numbered count", () => {
+    const [app] = data.apps;
+    const { features } = JSON.parse(readFileSync(join(REPO_ROOT, `src/content/${app.id}/page.json`), "utf8"));
+    const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
+    const total = features.items.length;
+    assert.equal(html.split('role="group" aria-roledescription="slide"').length - 1, total);
+    assert.match(html, /<section class="app-block app-carousel" aria-labelledby="app-features" aria-roledescription="carousel">/);
+    features.items.forEach((item, index) => {
+      assert.ok(html.includes(`aria-label="${index + 1} of ${total}"`), `slide ${index + 1} label`);
+      assert.ok(html.includes(`<h3>${escapeHtml(item.title)}</h3>`), `slide title: ${item.title}`);
+      assert.ok(html.includes(`/assets/img/apps/${app.id}/screens/${item.image}.jpg`), `slide image: ${item.image}`);
+      assert.ok(existsSync(join(REPO_ROOT, "assets/img/apps", app.id, "screens", `${item.image}.jpg`)), `image file: ${item.image}`);
+    });
+    assert.ok(html.includes("01 / 06"), "count is zero-padded");
+    assert.match(html, /<div class="app-carousel__bar" hidden>/);
+    assert.ok(html.includes('src="/assets/js/app-carousel.js"'));
+  });
+
+  test("a feature without a phone frame is shown as plain art", () => {
+    const [app] = data.apps;
+    const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
+    assert.match(html, /<div class="screen-art"><img src="[^"]*history\.jpg"/);
+    assert.match(html, /<div class="screen-frame"><img src="[^"]*scan\.jpg"/);
   });
 
   test("every plan row has one value per column", () => {

@@ -84,14 +84,47 @@ function storeButton(app) {
   return `<span class="button button-disabled mono" aria-disabled="true">${icon("apple")} App Store &mdash; coming soon</span>`;
 }
 
-function featureList({ heading, items }) {
-  const entries = items.map((item) => `<li>${esc(item)}</li>`).join("\n        ");
-  return `<section class="app-block" aria-labelledby="app-features">
-      <h2 class="label mono" id="app-features">${esc(heading)}</h2>
-      <ul class="app-features" role="list">
-        ${entries}
-      </ul>
-    </section>`;
+function screenFrame(app, { image, framed = true }) {
+  const className = framed ? "screen-frame" : "screen-art";
+  return `<div class="${className}"><img src="/assets/img/apps/${esc(app.id)}/screens/${esc(image)}.jpg" alt="" width="440" height="${framed ? 954 : 632}" loading="lazy"></div>`;
+}
+
+function pad(number) {
+  return String(number).padStart(2, "0");
+}
+
+function featureCarousel(app, { heading, items }) {
+  const slides = items
+    .map(
+      (item, index) => `<div class="app-slide" role="group" aria-roledescription="slide" aria-label="${index + 1} of ${items.length}">
+        <div class="app-slide__art">${screenFrame(app, item)}</div>
+        <div class="app-slide__copy">
+          <p class="app-slide__count mono">${pad(index + 1)} / ${pad(items.length)}</p>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.text)}</p>
+        </div>
+      </div>`,
+    )
+    .join("\n      ");
+  const dots = items
+    .map((item, index) => `<button type="button" data-slide="${index}" aria-label="Show: ${esc(item.title)}"${index === 0 ? ' aria-current="true"' : ""}></button>`)
+    .join("");
+  return `<section class="app-block app-carousel" aria-labelledby="app-features" aria-roledescription="carousel">
+    <h2 class="label mono" id="app-features">${esc(heading)}</h2>
+    <div class="app-carousel__track" tabindex="0" aria-label="${esc(heading)}">
+      ${slides}
+    </div>
+    <div class="app-carousel__bar" hidden>
+      <button type="button" class="app-carousel__button" data-direction="-1" aria-label="Previous feature">${icon("arrow-left")}</button>
+      <div class="app-carousel__dots">${dots}</div>
+      <button type="button" class="app-carousel__button" data-direction="1" aria-label="Next feature">${icon("arrow-right")}</button>
+    </div>
+  </section>`;
+}
+
+function specList(specs) {
+  const entries = specs.map((spec) => `<div><dt>${esc(spec.label)}</dt><dd>${esc(spec.value)}</dd></div>`).join("");
+  return `<dl class="app-specs mono">${entries}</dl>`;
 }
 
 function plansTable({ heading, columns, rows }) {
@@ -118,30 +151,28 @@ function dataNote(app, { heading, text }) {
 }
 
 export function appPage(app, content) {
-  const phone = app.demoVideo ? `\n      <div class="app-phone" aria-hidden="true">${phoneFrame(app)}</div>` : "";
+  const phone = app.demoVideo ? `\n    <div class="app-phone" aria-hidden="true">${phoneFrame(app)}</div>` : "";
   const screenColor = app.demoBackground ? ` --screen: ${esc(app.demoBackground)};` : "";
   return `<article class="wrap app-page" style="--ink: ${esc(app.ink)}; --tint: ${esc(app.tint)};${screenColor}">
-  <div class="app-grid">
-    <header class="app-side">
-      <img class="app-side__icon" src="${esc(app.iconLarge)}" width="96" height="96" alt="">
+  <header class="app-top">
+    <div class="app-top__copy">
+      <img class="app-top__icon" src="${esc(app.iconLarge)}" width="96" height="96" alt="">
       <p class="label mono">${appStatus(app)}</p>
       <h1>${esc(app.name)}</h1>
-      <p class="app-side__tagline">${esc(app.tagline)}</p>
-      <div class="app-side__actions">
-        ${storeButton(app)}
-      </div>${phone}
-    </header>
+      <p class="app-top__tagline">${esc(app.tagline)}</p>
+      <p class="app-top__description">${esc(app.description)}</p>
+      ${specList(content.specs)}
+      <div class="app-top__actions">${storeButton(app)}</div>
+    </div>${phone}
+  </header>
 
-    <div class="app-main">
-      ${featureList(content.features)}
-      ${plansTable(content.plans)}
-      ${dataNote(app, content.data)}
-      <nav class="app-links mono" aria-label="${esc(app.name)} links">
-        <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
-        <a href="mailto:${esc(app.supportEmail)}">Support ${icon("arrow")}</a>
-      </nav>
-    </div>
-  </div>
+  ${featureCarousel(app, content.features)}
+  ${plansTable(content.plans)}
+  ${dataNote(app, content.data)}
+  <nav class="app-links mono" aria-label="${esc(app.name)} links">
+    <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
+    <a href="mailto:${esc(app.supportEmail)}">Support ${icon("arrow")}</a>
+  </nav>
 </article>`;
 }
 

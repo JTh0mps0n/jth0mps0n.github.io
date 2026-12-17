@@ -17,7 +17,7 @@ Never edit `index.html`, `404.html` or anything under `apps/` by hand; edit `src
 |---|---|
 | Home page headline, typed words, intro, section label; header links; footer year; contact links | `src/site.json` |
 | App name, tagline, card colors, store link | `src/apps.json` |
-| An app page's feature list, free-vs-unlock table and data note | `src/content/<id>/page.json` |
+| An app page's spec lines, feature carousel, free-vs-unlock table and data note | `src/content/<id>/page.json` |
 | An app's privacy policy | `src/content/<id>/privacy.md` |
 | Markup and layout | `src/components.mjs`, `src/layout.mjs`, `assets/css/site.css` |
 
@@ -37,7 +37,7 @@ Run `npm run build` and `npm test` before opening a PR and again before merging 
 
 1. Add the icon at `assets/img/apps/<id>/icon-512.png`, and optionally a short demo clip and poster under `assets/video/<id>/` (the card plays it on hover or scroll, and the app page loops it in a phone frame; set `demoVideo`, `demoPoster` and `demoBackground`, the video's top-edge color, in `src/apps.json`).
 2. Add an entry to `src/apps.json`. Leave `appStoreUrl` empty until the listing is live; the page and card then say "coming soon".
-3. Add `src/content/<id>/page.json` (features, plans table, data note; copy an existing one) and `src/content/<id>/privacy.md`.
+3. Add `src/content/<id>/page.json` (spec lines, carousel features, plans table, data note; copy an existing one), one screen image per feature under `assets/img/apps/<id>/screens/`, and `src/content/<id>/privacy.md`.
 4. `npm run build`, then `npm test`.
 
 Keep `app-ads.txt` at the root and each app's privacy policy at `/apps/<id>/privacy/`; those addresses are entered in AdMob and App Store Connect.

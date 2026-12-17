@@ -6,7 +6,8 @@ import { markdownToHtml } from "./markdown.mjs";
 
 const SOURCE_DIR = dirname(fileURLToPath(import.meta.url));
 const HOME_SCRIPTS = ["/assets/js/roles.js", "/assets/js/app-cards.js"];
-const APP_SCRIPTS = ["/assets/js/app-demo.js"];
+const CAROUSEL_SCRIPT = "/assets/js/app-carousel.js";
+const DEMO_SCRIPT = "/assets/js/app-demo.js";
 const NOT_FOUND_BODY = "# Page not found\n\nThat address doesn't lead anywhere. Head back to the [home page](/).";
 
 function readJson(name) {
@@ -31,7 +32,7 @@ function appPages(app) {
       path: appPath(app),
       title: app.name,
       description: app.description,
-      scripts: app.demoVideo ? APP_SCRIPTS : [],
+      scripts: app.demoVideo ? [CAROUSEL_SCRIPT, DEMO_SCRIPT] : [CAROUSEL_SCRIPT],
       body: appPage(app, readPageContent(app.id)),
     },
     {
