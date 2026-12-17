@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { originOfActivation, revealCenter, shouldAnimate, styleOf } from "../assets/js/page-transition.js";
+import { isOverlayClick, originOfActivation, revealCenter, shouldAnimate, styleOf } from "../assets/js/page-transition.js";
 
 describe("where the next page grows from", () => {
   test("a mouse or touch click grows from the click", () => {
@@ -39,5 +39,17 @@ describe("when a page change animates", () => {
   test("moving between pages that share a style does not", () => {
     assert.equal(shouldAnimate("theme-dominoes", "theme-dominoes"), false);
     assert.equal(shouldAnimate("", ""), false);
+  });
+});
+
+describe("clicks while a page transition plays", () => {
+  const root = { tag: "html" };
+
+  test("a click that lands on the root element is a click on the transition's snapshots", () => {
+    assert.equal(isOverlayClick(root, root), true);
+  });
+
+  test("a click that lands on a link or any other element is a normal click", () => {
+    assert.equal(isOverlayClick({ tag: "a" }, root), false);
   });
 });

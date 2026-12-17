@@ -36,6 +36,27 @@ function ignoreOutcome(transition) {
   for (const outcome of [transition.ready, transition.finished, transition.updateCallbackDone]) outcome.catch(() => {});
 }
 
+// While a transition plays, the page is shown as snapshots, so a click lands on the root element instead of the link beneath.
+export function isOverlayClick(clickTarget, root) {
+  return clickTarget === root;
+}
+
+let runningTransition = null;
+
+function trackRunning(transition) {
+  runningTransition = transition;
+  transition.finished.finally(() => {
+    if (runningTransition === transition) runningTransition = null;
+  });
+}
+
+function passClickThrough(event) {
+  if (!runningTransition || !isOverlayClick(event.target, document.documentElement)) return;
+  runningTransition.skipTransition();
+  runningTransition = null;
+  document.elementFromPoint(event.clientX, event.clientY)?.click();
+}
+
 function rememberStyle(event) {
   sessionStorage.setItem(STYLE_KEY, styleOf(document.body.classList));
   if (event.viewTransition) ignoreOutcome(event.viewTransition);
@@ -51,6 +72,7 @@ function placeReveal(event) {
   const transition = event.viewTransition;
   if (!transition) return;
   ignoreOutcome(transition);
+  trackRunning(transition);
   if (!shouldAnimate(sessionStorage.getItem(STYLE_KEY) ?? "", styleOf(document.body.classList))) {
     transition.skipTransition();
     return;
@@ -62,6 +84,7 @@ function placeReveal(event) {
 }
 
 if (typeof document !== "undefined") {
+  document.addEventListener("click", passClickThrough, true);
   document.addEventListener("click", rememberOrigin);
   addEventListener("pageswap", rememberStyle);
   addEventListener("pagereveal", placeReveal);
