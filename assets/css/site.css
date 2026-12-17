@@ -130,8 +130,8 @@ img { max-width: 100%; height: auto; }
 }
 .phone::before { content: ""; position: absolute; z-index: 1; top: 3px; left: 50%; width: 50px; height: 11px; border-radius: 99px; background: #05060a; transform: translateX(-50%); }
 .phone__screen { display: block; box-sizing: border-box; width: 100%; padding-top: 14px; border-radius: 24px; overflow: hidden; line-height: 0; background: var(--screen, var(--tint)); }
-.phone__video { display: block; width: 100%; aspect-ratio: 480 / 1040; }
-.app-card .phone { position: absolute; bottom: -224px; left: 50%; margin-left: -105px; }
+.phone__video { display: block; width: 100%; aspect-ratio: 496 / 1040; }
+.app-card .phone { position: absolute; bottom: -211px; left: 50%; margin-left: -105px; }
 .app-card.is-playing .phone { transform: translateY(-150px); }
 .app-card.is-playing .app-card__body { opacity: 0.3; }
 
@@ -213,7 +213,7 @@ img { max-width: 100%; height: auto; }
   .app-card--demo { grid-template-columns: 1fr 260px; min-height: 340px; }
   .app-card__body { padding: 28px; }
   .app-card--demo .app-card__art { height: auto; }
-  .app-card--demo .phone { left: auto; right: 17px; margin-left: 0; bottom: -174px; }
+  .app-card--demo .phone { left: auto; right: 17px; margin-left: 0; bottom: -161px; }
   .app-card.is-playing .phone { transform: translateY(-40px); }
   .app-card.is-playing .app-card__body { opacity: 1; }
 }
