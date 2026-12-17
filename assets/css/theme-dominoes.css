@@ -69,12 +69,19 @@ body.theme-dominoes {
 .theme-dominoes .app-links a { background: var(--beige-light); border-color: transparent; border-radius: 999px; font-weight: 600; }
 
 /* Dominoes. */
-.theme-dominoes .app-page { position: relative; }
 .domino { display: block; width: 72px; height: auto; filter: drop-shadow(0 3px 3px rgb(26 34 56 / 0.28)); }
-.domino-scatter { display: none; }
+
+/* Accents: small tiles beside the headings on phones, larger tiles in the side margins on wide screens. */
+.theme-dominoes .app-top, .theme-dominoes .app-carousel, .theme-dominoes .app-block { position: relative; }
+.domino[data-place] { position: absolute; transform: rotate(var(--turn)); pointer-events: none; }
+.domino[data-place="hero"] { top: 18px; left: 136px; width: 64px; }
+.domino[data-place="features-top"], .domino[data-place="data"] { top: -18px; right: 6px; width: 50px; }
+.domino[data-place="features-side"] { display: none; }
 @media (min-width: 1280px) {
-  .domino-scatter { display: block; position: absolute; inset: 0; pointer-events: none; }
-  .domino-scatter .domino { position: absolute; transform: rotate(var(--turn)); }
+  .domino[data-place="hero"] { top: 24px; left: -124px; width: 96px; }
+  .domino[data-place="features-top"] { top: 16px; right: -112px; width: 88px; }
+  .domino[data-place="features-side"] { display: block; top: 45%; left: -108px; width: 84px; }
+  .domino[data-place="data"] { top: -8px; right: -120px; width: 96px; }
 }
 
 /* The wave and the train that rides it. */

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { dominoScatter, dominoTile } from "../src/domino-svg.mjs";
+import { dominoAccents, dominoTile } from "../src/domino-svg.mjs";
 
 const countOf = (text, pattern) => (text.match(pattern) ?? []).length;
 
@@ -15,10 +15,16 @@ describe("domino tile", () => {
   });
 });
 
-describe("domino scatter", () => {
-  test("is hidden decoration with several turned tiles", () => {
-    const scatter = dominoScatter();
-    assert.match(scatter, /aria-hidden="true"/);
-    assert.ok(countOf(scatter, /--turn:/g) >= 3);
+describe("domino accents", () => {
+  test("a section with accents gets turned, placed tiles hidden from assistive technology", () => {
+    const accents = dominoAccents("features");
+    assert.equal(countOf(accents, /<svg/g), 2);
+    assert.equal(countOf(accents, /data-place="/g), 2);
+    assert.equal(countOf(accents, /--turn:/g), 2);
+    assert.equal(countOf(accents, /aria-hidden="true"/g), 2);
+  });
+
+  test("a section without accents gets none", () => {
+    assert.equal(dominoAccents("nowhere"), "");
   });
 });

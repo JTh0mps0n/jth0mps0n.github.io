@@ -146,7 +146,7 @@ describe("built site", () => {
     assert.ok(html.includes('src="/assets/js/domino-train.js"'));
     assert.match(html, /<meta name="theme-color" content="#FFEAAD">/);
     assert.ok(!html.includes("domino-chain"));
-    assert.ok(html.includes('class="domino-scatter"'));
+    for (const place of ["hero", "features-top", "features-side", "data"]) assert.ok(html.includes(`data-place="${place}"`), place);
   });
 
   test("the privacy policy shares the app's theme and links back to the app page", () => {

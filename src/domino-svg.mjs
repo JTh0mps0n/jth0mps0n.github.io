@@ -11,12 +11,16 @@ const PIP_INSET = HALF * 0.08;
 const PIP_AREA = HALF - PIP_INSET * 2;
 const DIVIDER_FRACTION = 0.72;
 
-const SCATTER = [
-  { front: 6, rear: 7, top: "10%", side: "left", offset: "-124px", turn: -24, size: 96 },
-  { front: 3, rear: 9, top: "30%", side: "right", offset: "-112px", turn: 18, size: 88 },
-  { front: 4, rear: 5, top: "54%", side: "left", offset: "-108px", turn: 14, size: 84 },
-  { front: 1, rear: 8, top: "78%", side: "right", offset: "-120px", turn: -16, size: 96 },
-];
+// Tiles are placed by the page's styles; a place names the spot within its section.
+const ACCENTS = {
+  hero: [{ front: 6, rear: 7, place: "hero", turn: -24 }],
+  features: [
+    { front: 3, rear: 9, place: "features-top", turn: 18 },
+    { front: 4, rear: 5, place: "features-side", turn: 14 },
+  ],
+  data: [{ front: 1, rear: 8, place: "data", turn: -16 }],
+};
+
 
 function round(value) {
   return Number(value.toFixed(2));
@@ -39,9 +43,8 @@ ${pips(rear, 0)}${pips(front, HALF)}
 </svg>`;
 }
 
-export function dominoScatter() {
-  const tiles = SCATTER.map(({ side, offset, top, turn, size, ...tile }) =>
-    dominoTile(tile, ` style="top:${top};${side}:${offset};width:${size}px;--turn:${turn}deg"`),
-  ).join("\n");
-  return `<div class="domino-scatter" aria-hidden="true">\n${tiles}\n</div>`;
+export function dominoAccents(section) {
+  return (ACCENTS[section] ?? [])
+    .map(({ place, turn, ...tile }) => dominoTile(tile, ` data-place="${place}" style="--turn:${turn}deg"`))
+    .join("\n");
 }

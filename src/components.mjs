@@ -1,4 +1,4 @@
-import { dominoScatter } from "./domino-svg.mjs";
+import { dominoAccents } from "./domino-svg.mjs";
 import { escapeHtml as esc } from "./html.mjs";
 import { icon } from "./icons.mjs";
 
@@ -108,7 +108,7 @@ function pad(number) {
   return String(number).padStart(2, "0");
 }
 
-function featureCarousel(app, { heading, items }) {
+function featureCarousel(app, { heading, items }, accents = "") {
   const slides = items
     .map(
       (item, index) => `<div class="app-slide" role="group" aria-roledescription="slide" aria-label="${index + 1} of ${items.length}">
@@ -125,6 +125,7 @@ function featureCarousel(app, { heading, items }) {
     .map((item, index) => `<button type="button" data-slide="${index}" aria-label="Show: ${esc(item.title)}"${index === 0 ? ' aria-current="true"' : ""}></button>`)
     .join("");
   return `<section class="app-block app-carousel" aria-labelledby="app-features" aria-roledescription="carousel">
+    ${accents}
     <h2 class="label mono" id="app-features">${esc(heading)}</h2>
     <div class="app-carousel__track" tabindex="0" aria-label="${esc(heading)}">
       ${slides}
@@ -142,8 +143,9 @@ function specList(specs) {
   return `<dl class="app-specs mono">${entries}</dl>`;
 }
 
-function dataNote(app, { heading, text }) {
+function dataNote(app, { heading, text }, accents = "") {
   return `<section class="app-block" aria-labelledby="app-data">
+      ${accents}
       <h2 class="label mono" id="app-data">${esc(heading)}</h2>
       <p class="app-note">${esc(text)} <a href="${privacyPath(app)}">Read the privacy policy ${icon("arrow")}</a></p>
     </section>`;
@@ -152,9 +154,10 @@ function dataNote(app, { heading, text }) {
 export function appPage(app, content, { decorated = false } = {}) {
   const phone = app.demoVideo ? `\n    <div class="app-phone" aria-hidden="true">${phoneFrame(app)}</div>` : "";
   const screenColor = app.demoBackground ? ` --screen: ${esc(app.demoBackground)};` : "";
+  const accentsFor = (section) => (decorated ? dominoAccents(section) : "");
   return `<article class="wrap app-page" style="--ink: ${esc(app.ink)}; --tint: ${esc(app.tint)};${screenColor}">
-  ${decorated ? dominoScatter() : ""}
   <header class="app-top">
+    ${accentsFor("hero")}
     <div class="app-top__copy">
       <img class="app-top__icon" src="${esc(app.iconLarge)}" width="96" height="96" alt="">
       <p class="label mono">${appStatus(app)}</p>
@@ -166,8 +169,8 @@ export function appPage(app, content, { decorated = false } = {}) {
     </div>${phone}
   </header>
 
-  ${featureCarousel(app, content.features)}
-  ${dataNote(app, content.data)}
+  ${featureCarousel(app, content.features, accentsFor("features"))}
+  ${dataNote(app, content.data, accentsFor("data"))}
   <nav class="app-links mono" aria-label="${esc(app.name)} links">
     <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
     <a href="${esc(app.feedbackUrl)}">Feedback ${icon("arrow")}</a>
