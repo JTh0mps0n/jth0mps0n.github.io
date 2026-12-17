@@ -45,9 +45,10 @@ let runningTransition = null;
 
 function trackRunning(transition) {
   runningTransition = transition;
-  transition.finished.finally(() => {
+  const clear = () => {
     if (runningTransition === transition) runningTransition = null;
-  });
+  };
+  transition.finished.then(clear, clear);
 }
 
 function passClickThrough(event) {

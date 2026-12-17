@@ -245,7 +245,12 @@ img { max-width: 100%; height: auto; }
   to { clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
 }
 @keyframes page-recede {
-  to { opacity: 0.55; transform: scale(0.97); }
+  to {
+    opacity: 0.55;
+    transform: scale(0.95);
+    border-radius: 28px;
+    box-shadow: 0 0 0 1px rgb(128 128 128 / 0.4), 0 24px 60px rgb(0 0 0 / 0.3);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
