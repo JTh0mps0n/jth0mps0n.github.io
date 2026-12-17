@@ -30,14 +30,14 @@ describe("when a page change animates", () => {
     assert.equal(styleOf([]), "");
   });
 
-  test("arriving at a themed page from another style animates", () => {
+  test("arriving at a page with a different style animates, in either direction", () => {
     assert.equal(shouldAnimate("", "theme-dominoes"), true);
+    assert.equal(shouldAnimate("theme-dominoes", ""), true);
     assert.equal(shouldAnimate("theme-other", "theme-dominoes"), true);
   });
 
-  test("moving within one style, or back to the plain site, does not", () => {
+  test("moving between pages that share a style does not", () => {
     assert.equal(shouldAnimate("theme-dominoes", "theme-dominoes"), false);
-    assert.equal(shouldAnimate("theme-dominoes", ""), false);
     assert.equal(shouldAnimate("", ""), false);
   });
 });

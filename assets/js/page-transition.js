@@ -26,9 +26,9 @@ export function styleOf(classNames) {
   return [...classNames].find((name) => name.startsWith(THEME_CLASS_PREFIX)) ?? "";
 }
 
-// The animation is a new style switching on, so it plays only when arriving at a themed page from another style.
+// The animation is a new style switching on, so it plays whenever the destination's style differs from the source's.
 export function shouldAnimate(fromStyle, toStyle) {
-  return toStyle !== "" && fromStyle !== toStyle;
+  return fromStyle !== toStyle;
 }
 
 // An aborted or skipped transition is expected and must not surface as an uncaught error.

@@ -79,6 +79,7 @@ body.theme-dominoes {
 .domino[data-place="hero-right"] { top: 70px; right: 16px; width: 48px; }
 .domino[data-place="links"] { top: -34px; right: 24px; width: 46px; }
 .domino[data-place="features-side"] { display: none; }
+@media (min-width: 820px) and (max-width: 1279px) { .domino[data-place="hero-right"] { display: none; } }
 @media (min-width: 1280px) {
   .domino[data-place="hero"] { top: 24px; left: -124px; width: 96px; }
   .domino[data-place="features-top"] { top: 16px; right: -112px; width: 88px; }

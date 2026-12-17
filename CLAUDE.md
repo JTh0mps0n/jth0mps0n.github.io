@@ -39,7 +39,7 @@ Run `npm run build` and `npm test` before opening a PR and again before merging 
 1. Add the icon at `assets/img/apps/<id>/icon-512.png`, and optionally a short demo clip and poster under `assets/video/<id>/` (the card plays it on hover or scroll, and the app page loops it in a phone frame; set `demoVideo`, `demoPoster` and `demoBackground`, the video's top-edge color, in `src/apps.json`).
 2. Add an entry to `src/apps.json`. Leave `appStoreUrl` empty until the listing is live; the page and card then say "coming soon".
 3. Add `src/content/<id>/page.json` (spec lines, carousel features, data note; copy an existing one), one screen image per feature under `assets/img/apps/<id>/screens/`, and `src/content/<id>/privacy.md`.
-4. Optionally set `theme` in the app's entry to give its pages their own look: a theme names a body class, stylesheet, scripts and browser color in `THEMES` in `src/pages.mjs`. A themed page opens with a view transition that grows from the click (`assets/js/page-transition.js`); it plays only when arriving from a different style, so moving between themed pages or back to the plain site does not animate.
+4. Optionally set `theme` in the app's entry to give its pages their own look: a theme names a body class, stylesheet, scripts and browser color in `THEMES` in `src/pages.mjs`. A themed page opens with a view transition that grows from the click (`assets/js/page-transition.js`); it plays whenever the destination's style differs from the source's, in either direction, so moving between pages that share a style does not animate.
 5. `npm run build`, then `npm test`.
 
 Keep `app-ads.txt` at the root and each app's privacy policy at `/apps/<id>/privacy/`; those addresses are entered in AdMob and App Store Connect.
