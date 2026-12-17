@@ -2,7 +2,7 @@ const CARD_SELECTOR = ".app-card";
 const VIDEO_SELECTOR = ".phone__video";
 const PLAYING_CLASS = "is-playing";
 const HOVER_QUERY = "(hover: hover)";
-const VISIBLE_RATIO = 0.6;
+const PLAY_ZONE_MARGIN = "0px 0px -60% 0px";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 export function startDemo(card, video) {
@@ -35,7 +35,7 @@ function wireHover(card, video) {
 function wireScroll(card, video) {
   const observer = new IntersectionObserver(
     (entries) => entries.forEach((entry) => followVisibility(card, video, entry)),
-    { threshold: VISIBLE_RATIO },
+    { rootMargin: PLAY_ZONE_MARGIN },
   );
   observer.observe(card);
 }
