@@ -12,7 +12,7 @@ const THEMES = {
   dominoes: {
     bodyClass: "theme-dominoes",
     styles: ["/assets/css/theme-dominoes.css"],
-    scripts: ["/assets/js/domino-train.js"],
+    scripts: ["/assets/js/domino-train.js", "/assets/js/bounce-color.js"],
     themeColor: "#FFEAAD",
     decorated: true,
   },

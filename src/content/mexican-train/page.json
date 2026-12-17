@@ -7,7 +7,7 @@
     "heading": "key features",
     "items": [
       { "image": "scan", "title": "Point, scan, count", "text": "Frame your dominoes in the camera and the app counts the pips live, right on your phone." },
-      { "image": "by-hand", "title": "Prefer to count by hand?", "text": "Tap dominoes to build any hand." },
+      { "image": "by-hand", "title": "Prefer to count by hand?", "text": "Use the Domino Calculator to build any hand." },
       { "image": "winner", "title": "Final standings for every game", "text": "See who won, then resume the game, rematch, or open the score table." },
       { "images": ["history-list", "history-players"], "title": "Every game, remembered", "text": "Players, photos and past results, all in one place on your phone." },
       { "image": "standings", "title": "Always know who's leading", "text": "Standings update as you score, in table order or by score." },

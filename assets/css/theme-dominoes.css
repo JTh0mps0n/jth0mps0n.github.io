@@ -96,13 +96,8 @@ body.theme-dominoes, .app-card--dominoes {
   .domino[data-place="links"] { top: -20px; right: auto; left: -110px; width: 88px; }
 }
 
-/* Scrolling past either end shows the colors that continue the page: sky above, the wave's ground below.
-   One root background reaches 200vh past each end of the page, beige above and green below. */
-html:has(body.theme-dominoes) {
-  background:
-    linear-gradient(to bottom, #FFEAAD calc(100% - 200vh), #028F76 calc(100% - 200vh)) 0 -200vh / 100% calc(100% + 400vh) no-repeat,
-    #028F76;
-}
+/* Scrolling past either end shows the page's backdrop: beige until bounce-color.js switches it to green near the bottom. */
+html:has(body.theme-dominoes) { background: #FFEAAD; }
 
 /* The wave and the train that rides it. */
 .theme-dominoes .site-footer {

@@ -196,10 +196,10 @@ describe("built site", () => {
     }
   });
 
-  test("scrolling past the page ends shows the sky color above and the wave's ground color below", () => {
-    const css = readFileSync(join(REPO_ROOT, "assets/css/theme-dominoes.css"), "utf8");
-    assert.match(css, /html:has\(body\.theme-dominoes\) \{[^}]*#FFEAAD calc\(100% - 200vh\), #028F76 calc\(100% - 200vh\)\) 0 -200vh \/ 100% calc\(100% \+ 400vh\) no-repeat/);
-    assert.ok(readFileSync(join(REPO_ROOT, "assets/img/wave-footer.svg"), "utf8").includes('stop-color="#028F76"'));
+  test("themed pages load the script that matches the bounce color to the nearer page end", () => {
+    const html = readFileSync(filePathFor(outputDir, "/apps/mexican-train/"), "utf8");
+    assert.ok(html.includes('src="/assets/js/bounce-color.js"'));
+    assert.ok(!readFileSync(filePathFor(outputDir, "/"), "utf8").includes("bounce-color.js"));
   });
 
   test("the theme's files exist", () => {
