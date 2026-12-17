@@ -1,7 +1,7 @@
 {
   "specs": [
     { "label": "platform", "value": "iPhone" },
-    { "label": "scoring", "value": "Camera or by hand" },
+    { "label": "history", "value": "Every game saved" },
     { "label": "your data", "value": "Stays on your phone" }
   ],
   "features": {
