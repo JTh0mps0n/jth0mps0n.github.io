@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { startDemo, stopDemo } from "../assets/js/app-cards.js";
+import { followVisibility, startDemo, stopDemo } from "../assets/js/app-cards.js";
 
 function fakeCard() {
   const classes = new Set();
@@ -44,4 +44,16 @@ test("a browser whose play() returns nothing is handled", () => {
   const video = { currentTime: 1, play() {}, pause() {} };
   startDemo(card, video);
   assert.ok(card.classes.has("is-playing"));
+});
+
+test("scrolling the card into view plays the clip and scrolling away stops it", () => {
+  const card = fakeCard();
+  const video = fakeVideo();
+  followVisibility(card, video, { isIntersecting: true });
+  assert.equal(video.paused, false);
+  assert.ok(card.classes.has("is-playing"));
+  followVisibility(card, video, { isIntersecting: false });
+  assert.equal(video.paused, true);
+  assert.equal(video.currentTime, 0);
+  assert.ok(!card.classes.has("is-playing"));
 });
