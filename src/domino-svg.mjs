@@ -12,16 +12,10 @@ const PIP_AREA = HALF - PIP_INSET * 2;
 const DIVIDER_FRACTION = 0.72;
 
 const SCATTER = [
-  { front: 6, rear: 12, top: "4%", side: "left", offset: "-70px", turn: -24, size: 96 },
-  { front: 3, rear: 9, top: "30%", side: "right", offset: "-64px", turn: 18, size: 88 },
-  { front: 10, rear: 5, top: "54%", side: "left", offset: "-56px", turn: 14, size: 84 },
-  { front: 1, rear: 8, top: "78%", side: "right", offset: "-72px", turn: -16, size: 96 },
-];
-
-const CHAIN_ENDS = [
-  [6, 3, 9, 12, 5, 1, 8],
-  [4, 10, 2, 7, 11, 0, 6],
-  [12, 5, 8, 3, 9, 1, 4],
+  { front: 6, rear: 9, top: "10%", side: "left", offset: "-124px", turn: -24, size: 96 },
+  { front: 3, rear: 9, top: "30%", side: "right", offset: "-112px", turn: 18, size: 88 },
+  { front: 4, rear: 5, top: "54%", side: "left", offset: "-108px", turn: 14, size: 84 },
+  { front: 1, rear: 8, top: "78%", side: "right", offset: "-120px", turn: -16, size: 96 },
 ];
 
 function round(value) {
@@ -45,18 +39,9 @@ ${pips(rear, 0)}${pips(front, HALF)}
 </svg>`;
 }
 
-// A played line: each tile's right half matches the next tile's left half.
-export function dominoChain(index) {
-  const ends = CHAIN_ENDS[index % CHAIN_ENDS.length];
-  const tiles = ends.slice(0, -1).map((rear, position) => dominoTile({ rear, front: ends[position + 1] })).join("\n");
-  return `<div class="domino-chain" aria-hidden="true">\n${tiles}\n</div>`;
-}
-
 export function dominoScatter() {
   const tiles = SCATTER.map(({ side, offset, top, turn, size, ...tile }) =>
     dominoTile(tile, ` style="top:${top};${side}:${offset};width:${size}px;--turn:${turn}deg"`),
   ).join("\n");
   return `<div class="domino-scatter" aria-hidden="true">\n${tiles}\n</div>`;
 }
-
-export const CHAIN_COUNT = CHAIN_ENDS.length;

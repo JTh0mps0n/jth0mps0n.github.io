@@ -1,30 +1,27 @@
 const NAVY = "#1A2238";
-const MAX_PIPS = 12;
+const MAX_PIPS = 9;
 const MIN_CARS = 2;
 const MAX_CARS = 5;
 const SEED_STEP = 0x6d2b79f5;
 
-export const PARKED_ENDS = [6, 12, 3, 9];
+export const PARKED_ENDS = [6, 9, 3, 8];
 
-// The calculator's pip colors, one per count from 1 to 12.
+// The calculator's pip colors, one per count from 1 to 9.
 const PIP_COLORS = [
   "#A8E0FC", "#64C404", "#E84838", "#905800", "#4068FC", "#FCC420",
-  "#FC6CF0", "#54F4B4", "#8C6C9C", "#EC9C44", "#784498", "#ACACAC",
+  "#FC6CF0", "#54F4B4", "#8C6C9C",
 ];
 
 const NEAR = 0.26;
 const MIDDLE = 0.5;
 const FAR = 0.74;
 const THREE_COLUMNS = [NEAR, MIDDLE, FAR];
-const FOUR_COLUMNS = [0.17, 0.39, 0.61, 0.83];
-const OUTER_COLUMNS = [0.17, 0.83];
-const LARGE_COUNT = 9;
 const MEDIUM_COUNT = 6;
 
 const row = (columns, y) => columns.map((x) => ({ x, y }));
 const at = (x, y) => ({ x, y });
 
-// Pip positions in the unit square of one half of a domino, for every count from blank to 12.
+// Pip positions in the unit square of one half of a domino, for every count from blank to 9.
 const LAYOUTS = [
   [],
   [at(MIDDLE, MIDDLE)],
@@ -36,9 +33,6 @@ const LAYOUTS = [
   [...row(THREE_COLUMNS, NEAR), at(MIDDLE, MIDDLE), ...row(THREE_COLUMNS, FAR)],
   [...row(THREE_COLUMNS, NEAR), ...row([NEAR, FAR], MIDDLE), ...row(THREE_COLUMNS, FAR)],
   [...row(THREE_COLUMNS, NEAR), ...row(THREE_COLUMNS, MIDDLE), ...row(THREE_COLUMNS, FAR)],
-  [...row(FOUR_COLUMNS, NEAR), ...row(OUTER_COLUMNS, MIDDLE), ...row(FOUR_COLUMNS, FAR)],
-  [...row(FOUR_COLUMNS, NEAR), ...row([0.17, MIDDLE, 0.83], MIDDLE), ...row(FOUR_COLUMNS, FAR)],
-  [...row(FOUR_COLUMNS, NEAR), ...row(FOUR_COLUMNS, MIDDLE), ...row(FOUR_COLUMNS, FAR)],
 ];
 
 export function pipPositions(count) {
@@ -47,7 +41,6 @@ export function pipPositions(count) {
 
 // A pip's radius as a fraction of a half's side; crowded faces use smaller pips.
 export function pipRadiusFraction(count) {
-  if (count > LARGE_COUNT) return 0.062;
   return count > MEDIUM_COUNT ? 0.075 : 0.08;
 }
 

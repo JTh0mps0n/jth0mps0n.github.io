@@ -75,12 +75,7 @@ body.theme-dominoes {
 /* Dominoes. */
 .theme-dominoes .app-page { position: relative; }
 .domino { display: block; width: 72px; height: auto; filter: drop-shadow(0 3px 3px rgb(26 34 56 / 0.28)); }
-.domino-chain { display: flex; justify-content: center; gap: 5px; overflow: hidden; padding: 6px 0; }
-.domino-chain .domino:nth-child(odd) { transform: rotate(-2.5deg); }
-.domino-chain .domino:nth-child(even) { transform: rotate(2.5deg); }
-.domino-chain .domino:nth-child(n + 5) { display: none; }
 .domino-scatter { display: none; }
-@media (min-width: 560px) { .domino-chain .domino:nth-child(n + 5) { display: block; } }
 @media (min-width: 1280px) {
   .domino-scatter { display: block; position: absolute; inset: 0; pointer-events: none; }
   .domino-scatter .domino { position: absolute; transform: rotate(var(--turn)); }

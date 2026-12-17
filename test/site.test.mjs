@@ -122,9 +122,10 @@ describe("built site", () => {
     features.items.forEach((item, index) => {
       assert.ok(html.includes(`aria-label="${index + 1} of ${total}"`), `slide ${index + 1} label`);
       assert.ok(html.includes(`<h3>${escapeHtml(item.title)}</h3>`), `slide title: ${item.title}`);
-      const extension = item.framed === false ? "webp" : "jpg";
-      assert.ok(html.includes(`/assets/img/apps/${app.id}/screens/${item.image}.${extension}`), `slide image: ${item.image}`);
-      assert.ok(existsSync(join(REPO_ROOT, "assets/img/apps", app.id, "screens", `${item.image}.${extension}`)), `image file: ${item.image}`);
+      for (const image of item.images ?? [item.image]) {
+        assert.ok(html.includes(`/assets/img/apps/${app.id}/screens/${image}.jpg`), `slide image: ${image}`);
+        assert.ok(existsSync(join(REPO_ROOT, "assets/img/apps", app.id, "screens", `${image}.jpg`)), `image file: ${image}`);
+      }
     });
     assert.ok(html.includes("01 / 06"), "count is zero-padded");
     assert.match(html, /<div class="app-carousel__bar" hidden>/);
@@ -139,7 +140,7 @@ describe("built site", () => {
     assert.ok(html.includes('<link rel="stylesheet" href="/assets/css/theme-dominoes.css">'));
     assert.ok(html.includes('src="/assets/js/domino-train.js"'));
     assert.match(html, /<meta name="theme-color" content="#FFEAAD">/);
-    assert.equal(html.split('class="domino-chain"').length - 1, 3);
+    assert.ok(!html.includes("domino-chain"));
     assert.ok(html.includes('class="domino-scatter"'));
   });
 
@@ -159,10 +160,10 @@ describe("built site", () => {
     }
   });
 
-  test("a feature without a phone frame is shown as plain art", () => {
+  test("a feature with two screens shows them as an overlapping pair of framed phones", () => {
     const [app] = data.apps;
     const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
-    assert.match(html, /<div class="screen-art"><img src="[^"]*history\.webp"/);
+    assert.match(html, /<div class="screen-pair"><div class="screen-frame"><img src="[^"]*history-list\.jpg"[^>]*><\/div><div class="screen-frame"><img src="[^"]*history-players\.jpg"/);
     assert.match(html, /<div class="screen-frame"><img src="[^"]*scan\.jpg"/);
   });
 

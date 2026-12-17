@@ -1,4 +1,4 @@
-import { dominoChain, dominoScatter } from "./domino-svg.mjs";
+import { dominoScatter } from "./domino-svg.mjs";
 import { escapeHtml as esc } from "./html.mjs";
 import { icon } from "./icons.mjs";
 
@@ -85,12 +85,17 @@ function storeButton(app) {
   return `<span class="button button-disabled mono" aria-disabled="true">${icon("apple")} App Store &mdash; coming soon</span>`;
 }
 
-const FRAMED_SCREEN = { className: "screen-frame", extension: "jpg", height: 954 };
-const CUTOUT_ART = { className: "screen-art", extension: "webp", height: 632 };
+const SCREEN_FRAME = { extension: "jpg", width: 440, height: 954 };
 
-function screenFrame(app, { image, framed = true }) {
-  const { className, extension, height } = framed ? FRAMED_SCREEN : CUTOUT_ART;
-  return `<div class="${className}"><img src="/assets/img/apps/${esc(app.id)}/screens/${esc(image)}.${extension}" alt="" width="440" height="${height}" loading="lazy"></div>`;
+function screenImage(app, name) {
+  const { extension, width, height } = SCREEN_FRAME;
+  return `<div class="screen-frame"><img src="/assets/img/apps/${esc(app.id)}/screens/${esc(name)}.${extension}" alt="" width="${width}" height="${height}" loading="lazy"></div>`;
+}
+
+function screenArt(app, { image, images }) {
+  if (!images) return screenImage(app, image);
+  const [back, front] = images;
+  return `<div class="screen-pair">${screenImage(app, back)}${screenImage(app, front)}</div>`;
 }
 
 function pad(number) {
@@ -101,7 +106,7 @@ function featureCarousel(app, { heading, items }) {
   const slides = items
     .map(
       (item, index) => `<div class="app-slide" role="group" aria-roledescription="slide" aria-label="${index + 1} of ${items.length}">
-        <div class="app-slide__art">${screenFrame(app, item)}</div>
+        <div class="app-slide__art">${screenArt(app, item)}</div>
         <div class="app-slide__copy">
           <p class="app-slide__count mono">${pad(index + 1)} / ${pad(items.length)}</p>
           <h3>${esc(item.title)}</h3>
@@ -171,11 +176,8 @@ export function appPage(app, content, { decorated = false } = {}) {
     </div>${phone}
   </header>
 
-  ${decorated ? dominoChain(0) : ""}
   ${featureCarousel(app, content.features)}
-  ${decorated ? dominoChain(1) : ""}
   ${plansTable(content.plans)}
-  ${decorated ? dominoChain(2) : ""}
   ${dataNote(app, content.data)}
   <nav class="app-links mono" aria-label="${esc(app.name)} links">
     <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
