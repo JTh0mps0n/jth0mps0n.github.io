@@ -71,7 +71,7 @@ export function appCard(app) {
   return `<a class="app-card${modifier}" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};${screenColor}">
   <span class="app-card__body">
     <img class="app-card__icon" src="${esc(app.iconLarge)}" width="72" height="72" alt="" loading="lazy">
-    <strong class="app-card__name">${esc(app.name)}</strong>
+    <strong class="app-card__name">${appTitle(app)}</strong>
     <span class="app-card__tagline">${esc(app.tagline)}</span>
     <span class="app-card__status mono">${appStatus(app)}</span>
   </span>${art}
@@ -96,6 +96,12 @@ function screenArt(app, { image, images }) {
   if (!images) return screenImage(app, image);
   const [back, front] = images;
   return `<div class="screen-pair">${screenImage(app, back)}${screenImage(app, front)}</div>`;
+}
+
+// The app's name, broken into its title lines when the app gives them; the lines still read as one name.
+function appTitle(app) {
+  const [first, ...rest] = app.nameLines ?? [app.name];
+  return [esc(first), ...rest.map((line) => `<span class="title-line">${esc(line)}</span>`)].join(" ");
 }
 
 function pad(number) {
@@ -136,22 +142,6 @@ function specList(specs) {
   return `<dl class="app-specs mono">${entries}</dl>`;
 }
 
-function plansTable({ heading, columns, rows }) {
-  const head = columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("");
-  const body = rows
-    .map((row) => `<tr><th scope="row">${esc(row.label)}</th>${row.values.map((value) => `<td>${esc(value)}</td>`).join("")}</tr>`)
-    .join("\n          ");
-  return `<section class="app-block" aria-labelledby="app-plans">
-      <h2 class="label mono" id="app-plans">${esc(heading)}</h2>
-      <table class="app-plans" aria-labelledby="app-plans">
-        <thead><tr><td></td>${head}</tr></thead>
-        <tbody>
-          ${body}
-        </tbody>
-      </table>
-    </section>`;
-}
-
 function dataNote(app, { heading, text }) {
   return `<section class="app-block" aria-labelledby="app-data">
       <h2 class="label mono" id="app-data">${esc(heading)}</h2>
@@ -168,7 +158,7 @@ export function appPage(app, content, { decorated = false } = {}) {
     <div class="app-top__copy">
       <img class="app-top__icon" src="${esc(app.iconLarge)}" width="96" height="96" alt="">
       <p class="label mono">${appStatus(app)}</p>
-      <h1>${esc(app.name)}</h1>
+      <h1>${appTitle(app)}</h1>
       <p class="app-top__tagline">${esc(app.tagline)}</p>
       <p class="app-top__description">${esc(app.description)}</p>
       ${specList(content.specs)}
@@ -177,7 +167,6 @@ export function appPage(app, content, { decorated = false } = {}) {
   </header>
 
   ${featureCarousel(app, content.features)}
-  ${plansTable(content.plans)}
   ${dataNote(app, content.data)}
   <nav class="app-links mono" aria-label="${esc(app.name)} links">
     <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>

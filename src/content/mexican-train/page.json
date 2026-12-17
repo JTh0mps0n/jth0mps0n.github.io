@@ -1,28 +1,18 @@
 {
   "specs": [
     { "label": "platform", "value": "iPhone" },
-    { "label": "price", "value": "Free, one-time Unlock" },
-    { "label": "scans", "value": "10 a day free" }
+    { "label": "scoring", "value": "Camera or by hand" },
+    { "label": "your data", "value": "Stays on your phone" }
   ],
   "features": {
     "heading": "key features",
     "items": [
       { "image": "scan", "title": "Point, scan, count", "text": "Frame your dominoes in the camera and the app counts the pips live, right on your phone." },
-      { "image": "by-hand", "title": "Prefer to count by hand?", "text": "Tap dominoes to build any hand. Scoring by hand is always free." },
+      { "image": "by-hand", "title": "Prefer to count by hand?", "text": "Tap dominoes to build any hand." },
       { "image": "winner", "title": "Final standings for every game", "text": "See who won, then resume the game, rematch, or open the score table." },
       { "images": ["history-list", "history-players"], "title": "Every game, remembered", "text": "Players, photos and past results, all in one place on your phone." },
       { "image": "standings", "title": "Always know who's leading", "text": "Standings update as you score, in table order or by score." },
       { "image": "score-table", "title": "Every round at a glance", "text": "See how each score was entered, round by round." }
-    ]
-  },
-  "plans": {
-    "heading": "free vs unlock",
-    "columns": ["Free", "Unlock"],
-    "rows": [
-      { "label": "Hand scoring", "values": ["Always free", "Always free"] },
-      { "label": "Camera scans", "values": ["10 a day, refilled at midnight", "No daily limit"] },
-      { "label": "Ads", "values": ["Yes", "None"] },
-      { "label": "Cost", "values": ["Free", "One-time purchase"] }
     ]
   },
   "data": {

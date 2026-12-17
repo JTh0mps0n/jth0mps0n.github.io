@@ -100,15 +100,20 @@ describe("built site", () => {
     assert.doesNotMatch(withUrl.html, /button-disabled/);
   });
 
-  test("the app page shows the description and specs, a feature carousel, the free-vs-unlock table and a data note", () => {
+  test("an app's title breaks onto its own lines on the card and the page, while still reading as one name", () => {
+    const [app] = data.apps;
+    const title = /Mexican Train <span class="title-line">Scan &amp; Score<\/span>/;
+    assert.match(readFileSync(filePathFor(outputDir, "/"), "utf8"), new RegExp(`<strong class="app-card__name">${title.source}`));
+    assert.match(readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8"), new RegExp(`<h1>${title.source}`));
+  });
+
+  test("the app page shows the description and specs, a feature carousel and a data note", () => {
     const [app] = data.apps;
     const content = JSON.parse(readFileSync(join(REPO_ROOT, `src/content/${app.id}/page.json`), "utf8"));
     const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
-    assert.match(html, /<h1>Mexican Train Scan &amp; Score<\/h1>/);
+    assert.match(html, /<h1>Mexican Train <span class="title-line">Scan &amp; Score<\/span><\/h1>/);
     assert.ok(html.includes(escapeHtml(app.description)), "description missing");
     for (const spec of content.specs) assert.ok(html.includes(`<dt>${spec.label}</dt><dd>${escapeHtml(spec.value)}</dd>`), `spec missing: ${spec.label}`);
-    for (const column of content.plans.columns) assert.match(html, new RegExp(`<th scope="col">${column}</th>`));
-    for (const row of content.plans.rows) assert.match(html, new RegExp(`<th scope="row">${row.label}</th>`));
     assert.match(html, /<section class="app-block" aria-labelledby="app-data">[\s\S]*href="\/apps\/mexican-train\/privacy\/"/);
   });
 
@@ -165,13 +170,6 @@ describe("built site", () => {
     const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
     assert.match(html, /<div class="screen-pair"><div class="screen-frame"><img src="[^"]*history-list\.jpg"[^>]*><\/div><div class="screen-frame"><img src="[^"]*history-players\.jpg"/);
     assert.match(html, /<div class="screen-frame"><img src="[^"]*scan\.jpg"/);
-  });
-
-  test("every plan row has one value per column", () => {
-    for (const app of data.apps) {
-      const { plans } = JSON.parse(readFileSync(join(REPO_ROOT, `src/content/${app.id}/page.json`), "utf8"));
-      for (const row of plans.rows) assert.equal(row.values.length, plans.columns.length, `${app.id}: ${row.label}`);
-    }
   });
 
   test("the app page shows the phone and loops its clip only when the app has one", () => {

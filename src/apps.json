@@ -2,6 +2,7 @@
   {
     "id": "mexican-train",
     "name": "Mexican Train Scan & Score",
+    "nameLines": ["Mexican Train", "Scan & Score"],
     "tagline": "Score Mexican Train. The camera counts the pips.",
     "platform": "iOS",
     "iconLarge": "/assets/img/apps/mexican-train/icon-512.png",
