@@ -13,12 +13,16 @@ const DIVIDER_FRACTION = 0.72;
 
 // Tiles are placed by the page's styles; a place names the spot within its section.
 const ACCENTS = {
-  hero: [{ front: 6, rear: 7, place: "hero", turn: -24 }],
+  hero: [
+    { front: 6, rear: 7, place: "hero", turn: -24 },
+    { front: 2, rear: 5, place: "hero-right", turn: 22 },
+  ],
   features: [
     { front: 3, rear: 9, place: "features-top", turn: 18 },
     { front: 4, rear: 5, place: "features-side", turn: 14 },
   ],
   data: [{ front: 1, rear: 8, place: "data", turn: -16 }],
+  links: [{ front: 0, rear: 6, place: "links", turn: 12 }],
 };
 
 

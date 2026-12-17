@@ -72,16 +72,20 @@ body.theme-dominoes {
 .domino { display: block; width: 72px; height: auto; filter: drop-shadow(0 3px 3px rgb(26 34 56 / 0.28)); }
 
 /* Accents: small tiles beside the headings on phones, larger tiles in the side margins on wide screens. */
-.theme-dominoes .app-top, .theme-dominoes .app-carousel, .theme-dominoes .app-block { position: relative; }
+.theme-dominoes .app-top, .theme-dominoes .app-carousel, .theme-dominoes .app-block, .theme-dominoes .app-links { position: relative; }
 .domino[data-place] { position: absolute; transform: rotate(var(--turn)); pointer-events: none; }
 .domino[data-place="hero"] { top: 18px; left: 136px; width: 64px; }
 .domino[data-place="features-top"], .domino[data-place="data"] { top: -18px; right: 6px; width: 50px; }
+.domino[data-place="hero-right"] { top: 70px; right: 16px; width: 48px; }
+.domino[data-place="links"] { top: -34px; right: 24px; width: 46px; }
 .domino[data-place="features-side"] { display: none; }
 @media (min-width: 1280px) {
   .domino[data-place="hero"] { top: 24px; left: -124px; width: 96px; }
   .domino[data-place="features-top"] { top: 16px; right: -112px; width: 88px; }
   .domino[data-place="features-side"] { display: block; top: 45%; left: -108px; width: 84px; }
   .domino[data-place="data"] { top: -8px; right: -120px; width: 96px; }
+  .domino[data-place="hero-right"] { top: auto; bottom: -12px; right: -104px; width: 80px; }
+  .domino[data-place="links"] { top: -20px; right: auto; left: -110px; width: 88px; }
 }
 
 /* The wave and the train that rides it. */

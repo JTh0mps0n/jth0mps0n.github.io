@@ -172,6 +172,7 @@ export function appPage(app, content, { decorated = false } = {}) {
   ${featureCarousel(app, content.features, accentsFor("features"))}
   ${dataNote(app, content.data, accentsFor("data"))}
   <nav class="app-links mono" aria-label="${esc(app.name)} links">
+    ${accentsFor("links")}
     <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
     <a href="${esc(app.feedbackUrl)}">Feedback ${icon("arrow")}</a>
     <a href="mailto:${esc(app.supportEmail)}">Support ${icon("arrow")}</a>
