@@ -129,7 +129,7 @@ img { max-width: 100%; height: auto; }
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .phone__screen { display: block; box-sizing: border-box; width: 100%; border-radius: 24px; overflow: hidden; line-height: 0; background: var(--screen, var(--tint)); }
-.phone__video { display: block; width: 100%; aspect-ratio: 496 / 1068; }
+.phone__video { display: block; width: 100%; aspect-ratio: 540 / 1174; }
 .app-card .phone { position: absolute; bottom: -211px; left: 50%; margin-left: -105px; }
 .app-card.is-playing .phone { transform: translateY(-150px); }
 .app-card.is-playing .app-card__body { opacity: 0.3; }
