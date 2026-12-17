@@ -96,10 +96,13 @@ body.theme-dominoes, .app-card--dominoes {
   .domino[data-place="links"] { top: -20px; right: auto; left: -110px; width: 88px; }
 }
 
-/* Scrolling past either end shows the colors that continue the page: the wave's ground below, the sky above. */
-html:has(body.theme-dominoes) { background: var(--wave-ground, #028F76); }
-body.theme-dominoes { position: relative; background: var(--bg); }
-body.theme-dominoes::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 100vh; background: var(--bg); pointer-events: none; }
+/* Scrolling past either end shows the colors that continue the page: sky above, the wave's ground below.
+   One root background reaches 200vh past each end of the page, beige above and green below. */
+html:has(body.theme-dominoes) {
+  background:
+    linear-gradient(to bottom, #FFEAAD calc(100% - 200vh), #028F76 calc(100% - 200vh)) 0 -200vh / 100% calc(100% + 400vh) no-repeat,
+    #028F76;
+}
 
 /* The wave and the train that rides it. */
 .theme-dominoes .site-footer {

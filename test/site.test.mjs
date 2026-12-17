@@ -196,10 +196,9 @@ describe("built site", () => {
     }
   });
 
-  test("scrolling past the page ends keeps the wave's ground color below and the sky above", () => {
+  test("scrolling past the page ends shows the sky color above and the wave's ground color below", () => {
     const css = readFileSync(join(REPO_ROOT, "assets/css/theme-dominoes.css"), "utf8");
-    assert.match(css, /html:has\(body\.theme-dominoes\) \{ background: var\(--wave-ground, #028F76\); \}/);
-    assert.match(css, /body\.theme-dominoes::before \{[^}]*bottom: 100%/);
+    assert.match(css, /html:has\(body\.theme-dominoes\) \{[^}]*#FFEAAD calc\(100% - 200vh\), #028F76 calc\(100% - 200vh\)\) 0 -200vh \/ 100% calc\(100% \+ 400vh\) no-repeat/);
     assert.ok(readFileSync(join(REPO_ROOT, "assets/img/wave-footer.svg"), "utf8").includes('stop-color="#028F76"'));
   });
 
