@@ -1,4 +1,6 @@
 const ORIGIN_KEY = "page-reveal-origin";
+const STYLE_KEY = "page-style";
+const THEME_CLASS_PREFIX = "theme-";
 const ROOT_X = "--reveal-x";
 const ROOT_Y = "--reveal-y";
 const CENTER = { x: "50%", y: "50%" };
@@ -19,6 +21,26 @@ export function revealCenter(stored) {
   }
 }
 
+// A page's style is the theme class on its body; pages with none share the site's own style.
+export function styleOf(classNames) {
+  return [...classNames].find((name) => name.startsWith(THEME_CLASS_PREFIX)) ?? "";
+}
+
+// The animation is a new style switching on, so it plays only when arriving at a themed page from another style.
+export function shouldAnimate(fromStyle, toStyle) {
+  return toStyle !== "" && fromStyle !== toStyle;
+}
+
+// An aborted or skipped transition is expected and must not surface as an uncaught error.
+function ignoreOutcome(transition) {
+  for (const outcome of [transition.ready, transition.finished, transition.updateCallbackDone]) outcome.catch(() => {});
+}
+
+function rememberStyle(event) {
+  sessionStorage.setItem(STYLE_KEY, styleOf(document.body.classList));
+  if (event.viewTransition) ignoreOutcome(event.viewTransition);
+}
+
 function rememberOrigin(event) {
   const link = event.target.closest?.("a[href]");
   if (!link || link.origin !== location.origin) return;
@@ -26,7 +48,13 @@ function rememberOrigin(event) {
 }
 
 function placeReveal(event) {
-  if (!event.viewTransition) return;
+  const transition = event.viewTransition;
+  if (!transition) return;
+  ignoreOutcome(transition);
+  if (!shouldAnimate(sessionStorage.getItem(STYLE_KEY) ?? "", styleOf(document.body.classList))) {
+    transition.skipTransition();
+    return;
+  }
   const { x, y } = revealCenter(sessionStorage.getItem(ORIGIN_KEY));
   sessionStorage.removeItem(ORIGIN_KEY);
   document.documentElement.style.setProperty(ROOT_X, x);
@@ -35,5 +63,6 @@ function placeReveal(event) {
 
 if (typeof document !== "undefined") {
   document.addEventListener("click", rememberOrigin);
+  addEventListener("pageswap", rememberStyle);
   addEventListener("pagereveal", placeReveal);
 }

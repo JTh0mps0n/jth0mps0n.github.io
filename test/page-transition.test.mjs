@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { originOfActivation, revealCenter } from "../assets/js/page-transition.js";
+import { originOfActivation, revealCenter, shouldAnimate, styleOf } from "../assets/js/page-transition.js";
 
 describe("where the next page grows from", () => {
   test("a mouse or touch click grows from the click", () => {
@@ -20,5 +20,24 @@ describe("where the next page grows from", () => {
     assert.deepEqual(revealCenter(null), middle);
     assert.deepEqual(revealCenter("not json"), middle);
     assert.deepEqual(revealCenter(JSON.stringify({ x: "a", y: 3 })), middle);
+  });
+});
+
+describe("when a page change animates", () => {
+  test("a page's style is its theme class, or none", () => {
+    assert.equal(styleOf(["theme-dominoes"]), "theme-dominoes");
+    assert.equal(styleOf(["other", "theme-dominoes"]), "theme-dominoes");
+    assert.equal(styleOf([]), "");
+  });
+
+  test("arriving at a themed page from another style animates", () => {
+    assert.equal(shouldAnimate("", "theme-dominoes"), true);
+    assert.equal(shouldAnimate("theme-other", "theme-dominoes"), true);
+  });
+
+  test("moving within one style, or back to the plain site, does not", () => {
+    assert.equal(shouldAnimate("theme-dominoes", "theme-dominoes"), false);
+    assert.equal(shouldAnimate("theme-dominoes", ""), false);
+    assert.equal(shouldAnimate("", ""), false);
   });
 });
