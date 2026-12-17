@@ -48,14 +48,18 @@ export function footer(site) {
 </footer>`;
 }
 
-function phoneArt(app) {
-  return `
-  <span class="app-card__art" aria-hidden="true">
-    <span class="phone">
+function phoneFrame(app) {
+  return `<span class="phone">
       <span class="phone__screen">
         <video class="phone__video" src="${esc(app.demoVideo)}" poster="${esc(app.demoPoster)}" muted loop playsinline preload="metadata" tabindex="-1"></video>
       </span>
-    </span>
+    </span>`;
+}
+
+function phoneArt(app) {
+  return `
+  <span class="app-card__art" aria-hidden="true">
+    ${phoneFrame(app)}
   </span>`;
 }
 
@@ -80,28 +84,64 @@ function storeButton(app) {
   return `<span class="button button-disabled mono" aria-disabled="true">${icon("apple")} App Store &mdash; coming soon</span>`;
 }
 
-export function appPage(app, descriptionHtml) {
-  return `<article class="wrap app-page">
-  <header class="app-hero">
-    <img class="app-hero__icon" src="${esc(app.iconLarge)}" width="144" height="144" alt="">
-    <div class="app-hero__text">
+function featureList({ heading, items }) {
+  const entries = items.map((item) => `<li>${esc(item)}</li>`).join("\n        ");
+  return `<section class="app-block" aria-labelledby="app-features">
+      <h2 class="label mono" id="app-features">${esc(heading)}</h2>
+      <ul class="app-features" role="list">
+        ${entries}
+      </ul>
+    </section>`;
+}
+
+function plansTable({ heading, columns, rows }) {
+  const head = columns.map((column) => `<th scope="col">${esc(column)}</th>`).join("");
+  const body = rows
+    .map((row) => `<tr><th scope="row">${esc(row.label)}</th>${row.values.map((value) => `<td>${esc(value)}</td>`).join("")}</tr>`)
+    .join("\n          ");
+  return `<section class="app-block" aria-labelledby="app-plans">
+      <h2 class="label mono" id="app-plans">${esc(heading)}</h2>
+      <table class="app-plans" aria-labelledby="app-plans">
+        <thead><tr><td></td>${head}</tr></thead>
+        <tbody>
+          ${body}
+        </tbody>
+      </table>
+    </section>`;
+}
+
+function dataNote(app, { heading, text }) {
+  return `<section class="app-block" aria-labelledby="app-data">
+      <h2 class="label mono" id="app-data">${esc(heading)}</h2>
+      <p class="app-note">${esc(text)} <a href="${privacyPath(app)}">Read the privacy policy ${icon("arrow")}</a></p>
+    </section>`;
+}
+
+export function appPage(app, content) {
+  const phone = app.demoVideo ? `\n      <div class="app-phone" aria-hidden="true">${phoneFrame(app)}</div>` : "";
+  const screenColor = app.demoBackground ? ` --screen: ${esc(app.demoBackground)};` : "";
+  return `<article class="wrap app-page" style="--ink: ${esc(app.ink)}; --tint: ${esc(app.tint)};${screenColor}">
+  <div class="app-grid">
+    <header class="app-side">
+      <img class="app-side__icon" src="${esc(app.iconLarge)}" width="96" height="96" alt="">
       <p class="label mono">${appStatus(app)}</p>
       <h1>${esc(app.name)}</h1>
-      <p class="app-hero__tagline">${esc(app.tagline)}</p>
-      <div class="app-hero__actions">
+      <p class="app-side__tagline">${esc(app.tagline)}</p>
+      <div class="app-side__actions">
         ${storeButton(app)}
-      </div>
+      </div>${phone}
+    </header>
+
+    <div class="app-main">
+      ${featureList(content.features)}
+      ${plansTable(content.plans)}
+      ${dataNote(app, content.data)}
+      <nav class="app-links mono" aria-label="${esc(app.name)} links">
+        <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
+        <a href="mailto:${esc(app.supportEmail)}">Support ${icon("arrow")}</a>
+      </nav>
     </div>
-  </header>
-
-  <div class="prose">
-    ${descriptionHtml}
   </div>
-
-  <nav class="app-links mono" aria-label="${esc(app.name)} links">
-    <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>
-    <a href="mailto:${esc(app.supportEmail)}">Support ${icon("arrow")}</a>
-  </nav>
 </article>`;
 }
 

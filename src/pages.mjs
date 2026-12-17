@@ -6,6 +6,7 @@ import { markdownToHtml } from "./markdown.mjs";
 
 const SOURCE_DIR = dirname(fileURLToPath(import.meta.url));
 const HOME_SCRIPTS = ["/assets/js/roles.js", "/assets/js/app-cards.js"];
+const APP_SCRIPTS = ["/assets/js/app-demo.js"];
 const NOT_FOUND_BODY = "# Page not found\n\nThat address doesn't lead anywhere. Head back to the [home page](/).";
 
 function readJson(name) {
@@ -14,6 +15,10 @@ function readJson(name) {
 
 function readContent(appId, name) {
   return readFileSync(join(SOURCE_DIR, "content", appId, name), "utf8");
+}
+
+function readPageContent(appId) {
+  return JSON.parse(readContent(appId, "page.json"));
 }
 
 export function loadSite() {
@@ -26,7 +31,8 @@ function appPages(app) {
       path: appPath(app),
       title: app.name,
       description: app.description,
-      body: appPage(app, markdownToHtml(readContent(app.id, "description.md"))),
+      scripts: app.demoVideo ? APP_SCRIPTS : [],
+      body: appPage(app, readPageContent(app.id)),
     },
     {
       path: privacyPath(app),

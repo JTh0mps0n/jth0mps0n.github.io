@@ -1,0 +1,25 @@
+{
+  "features": {
+    "heading": "what it does",
+    "items": [
+      "Point the camera at your dominoes and it counts the pips on your hand.",
+      "Or score by hand — that part is always free.",
+      "Keeps players, rounds and history, and lets you resume a game.",
+      "The score card sorts by table order or by score."
+    ]
+  },
+  "plans": {
+    "heading": "free vs unlock",
+    "columns": ["Free", "Unlock"],
+    "rows": [
+      { "label": "Hand scoring", "values": ["Always free", "Always free"] },
+      { "label": "Camera scans", "values": ["10 a day, refilled at midnight", "No daily limit"] },
+      { "label": "Ads", "values": ["Yes", "None"] },
+      { "label": "Cost", "values": ["Free", "One-time purchase"] }
+    ]
+  },
+  "data": {
+    "heading": "your data",
+    "text": "Games, scores and scan photos stay on your device. Scanning happens on the phone, and we don't run servers, so we never receive your games, names or photos."
+  }
+}

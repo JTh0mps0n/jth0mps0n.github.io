@@ -99,6 +99,35 @@ describe("built site", () => {
     assert.doesNotMatch(withUrl.html, /button-disabled/);
   });
 
+  test("the app page is a spec sheet: features, a free-vs-unlock table and a data note with the privacy link", () => {
+    const [app] = data.apps;
+    const content = JSON.parse(readFileSync(join(REPO_ROOT, `src/content/${app.id}/page.json`), "utf8"));
+    const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
+    for (const item of content.features.items) assert.ok(html.includes(item.replaceAll("'", "&#39;")), `feature missing: ${item}`);
+    for (const column of content.plans.columns) assert.match(html, new RegExp(`<th scope="col">${column}</th>`));
+    for (const row of content.plans.rows) assert.match(html, new RegExp(`<th scope="row">${row.label}</th>`));
+    assert.match(html, /<section class="app-block" aria-labelledby="app-data">[\s\S]*href="\/apps\/mexican-train\/privacy\/"/);
+    assert.match(html, /<h1>Mexican Train Scan &amp; Score<\/h1>/);
+  });
+
+  test("every plan row has one value per column", () => {
+    for (const app of data.apps) {
+      const { plans } = JSON.parse(readFileSync(join(REPO_ROOT, `src/content/${app.id}/page.json`), "utf8"));
+      for (const row of plans.rows) assert.equal(row.values.length, plans.columns.length, `${app.id}: ${row.label}`);
+    }
+  });
+
+  test("the app page shows the phone and loops its clip only when the app has one", () => {
+    const [app] = data.apps;
+    const page = (override) => renderSite({ ...data, apps: [{ ...app, ...override }] }).find((entry) => entry.path === `/apps/${app.id}/`).html;
+    const withClip = page({});
+    assert.match(withClip, /<div class="app-phone" aria-hidden="true"><span class="phone">[\s\S]*<video class="phone__video" src="\/assets\/video\/mexican-train\/demo\.mp4"/);
+    assert.ok(withClip.includes('src="/assets/js/app-demo.js"'));
+    assert.match(withClip, /--screen: #FDE7A1;/);
+    const without = page({ demoVideo: "", demoPoster: "" });
+    assert.doesNotMatch(without, /<video|app-phone|app-demo\.js/);
+  });
+
   test("the LinkedIn link appears only when an address is configured", () => {
     const home = (site) => renderSite({ ...data, site }).find((page) => page.path === "/").html;
     assert.doesNotMatch(home({ ...data.site, linkedinUrl: "" }), /LinkedIn/);
