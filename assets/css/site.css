@@ -226,6 +226,8 @@ img { max-width: 100%; height: auto; }
   .app-slide__copy h3 { font-size: 34px; }
   .app-slide__copy p { font-size: 20px; }
   .app-slide > .app-slide__art > .screen-frame { width: 220px; }
+  .app-slide:nth-child(even) { grid-template-columns: 1fr 300px; }
+  .app-slide:nth-child(even) .app-slide__art { order: 2; }
   .screen-pair { --frame-width: 185px; }
 }
 

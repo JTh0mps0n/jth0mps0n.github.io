@@ -164,6 +164,12 @@ describe("built site", () => {
     assert.ok(html.includes(`<a href="${app.feedbackUrl}">Feedback`));
   });
 
+  test("on wide screens every second slide mirrors the first: the phone moves to the other side", () => {
+    const stylesheet = readFileSync(join(REPO_ROOT, "assets/css/site.css"), "utf8");
+    assert.match(stylesheet, /\.app-slide:nth-child\(even\) \{ grid-template-columns: 1fr 300px; \}/);
+    assert.match(stylesheet, /\.app-slide:nth-child\(even\) \.app-slide__art \{ order: 2; \}/);
+  });
+
   test("every page opts in to page transitions, so a link between any two pages animates", () => {
     const stylesheet = readFileSync(join(REPO_ROOT, "assets/css/site.css"), "utf8");
     assert.match(stylesheet, /@view-transition\s*\{\s*navigation:\s*auto;\s*\}/);
