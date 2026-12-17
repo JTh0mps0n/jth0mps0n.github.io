@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { isOverlayClick, isPlainNavigationClick, originOfActivation, revealCenter, shouldAnimate, styleOf } from "../assets/js/page-transition.js";
+import { isOverlayClick, isPlainNavigationClick, leavesPage, originOfActivation, revealCenter, shouldAnimate, styleOf } from "../assets/js/page-transition.js";
 
 describe("where the next page grows from", () => {
   test("a mouse or touch click grows from the click", () => {
@@ -70,5 +70,23 @@ describe("which clicks set where the next page grows from", () => {
     assert.equal(isPlainNavigationClick(click({ button: 1 }), link), false);
     assert.equal(isPlainNavigationClick(click({}), { ...link, target: "_blank" }), false);
     assert.equal(isPlainNavigationClick(click({}), { ...link, hasAttribute: (name) => name === "download" }), false);
+  });
+});
+
+describe("which links load another page", () => {
+  const here = new URL("https://example.test/apps/mexican-train/");
+
+  test("a link to another path loads another page", () => {
+    assert.equal(leavesPage(new URL("https://example.test/"), here), true);
+    assert.equal(leavesPage(new URL("https://example.test/apps/mexican-train/privacy/"), here), true);
+  });
+
+  test("a link to another query on the same path does too", () => {
+    assert.equal(leavesPage(new URL("https://example.test/apps/mexican-train/?a=1"), here), true);
+  });
+
+  test("a link to a place within this page, such as the skip link, does not", () => {
+    assert.equal(leavesPage(new URL("https://example.test/apps/mexican-train/#main"), here), false);
+    assert.equal(leavesPage(new URL("https://example.test/apps/mexican-train/"), here), false);
   });
 });

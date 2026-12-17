@@ -63,6 +63,11 @@ function rememberStyle(event) {
   if (event.viewTransition) ignoreOutcome(event.viewTransition);
 }
 
+// A link that only moves within this page (a hash link) never loads a new page, so it has no reveal to place.
+export function leavesPage(linkUrl, currentUrl) {
+  return linkUrl.origin !== currentUrl.origin || linkUrl.pathname !== currentUrl.pathname || linkUrl.search !== currentUrl.search;
+}
+
 // Only a plain click that navigates this tab should set where the next page grows from.
 export function isPlainNavigationClick(event, link) {
   const modified = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
@@ -71,7 +76,7 @@ export function isPlainNavigationClick(event, link) {
 
 function rememberOrigin(event) {
   const link = event.target.closest?.("a[href]");
-  if (!link || link.origin !== location.origin || !isPlainNavigationClick(event, link)) return;
+  if (!link || link.origin !== location.origin || !isPlainNavigationClick(event, link) || !leavesPage(new URL(link.href), location)) return;
   sessionStorage.setItem(ORIGIN_KEY, JSON.stringify(originOfActivation(event, link.getBoundingClientRect())));
 }
 
