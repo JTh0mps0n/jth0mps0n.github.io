@@ -1,0 +1,18 @@
+{
+  "title": "Justin Thompson",
+  "homeTitle": "Justin Thompson — apps and games",
+  "description": "Apps and games by Justin Thompson, a software developer.",
+  "url": "https://jth0mps0n.github.io",
+  "email": "justindthompson.dev@gmail.com",
+  "githubUrl": "https://github.com/JTh0mps0n",
+  "linkedinUrl": "https://www.linkedin.com/in/justin-thompson25/",
+  "copyrightYear": 2026,
+  "nav": [{ "title": "Apps", "url": "/#apps" }],
+  "home": {
+    "kicker": "const role = \"developer\";",
+    "headlineLead": "I make",
+    "roles": ["apps", "games", "tools"],
+    "lede": "Howdy! My name is Justin and I make software for whatever I find fun or useful. You can use this website to find out more about me and my work.",
+    "appsHeading": "apps"
+  }
+}
