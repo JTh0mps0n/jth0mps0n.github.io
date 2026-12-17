@@ -1,8 +1,7 @@
 {
   "specs": [
-    { "label": "platform", "value": "iPhone" },
-    { "label": "history", "value": "Every game saved" },
-    { "label": "your data", "value": "Stays on your phone" }
+    { "label": "made by", "value": "Justin Thompson" },
+    { "label": "built for", "value": "iPhone" }
   ],
   "features": {
     "heading": "key features",
