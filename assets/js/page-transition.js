@@ -76,6 +76,8 @@ function rememberOrigin(event) {
 }
 
 function placeReveal(event) {
+  const origin = sessionStorage.getItem(ORIGIN_KEY);
+  sessionStorage.removeItem(ORIGIN_KEY);
   const transition = event.viewTransition;
   if (!transition) return;
   ignoreOutcome(transition);
@@ -84,8 +86,7 @@ function placeReveal(event) {
     transition.skipTransition();
     return;
   }
-  const { x, y } = revealCenter(sessionStorage.getItem(ORIGIN_KEY));
-  sessionStorage.removeItem(ORIGIN_KEY);
+  const { x, y } = revealCenter(origin);
   document.documentElement.style.setProperty(ROOT_X, x);
   document.documentElement.style.setProperty(ROOT_Y, y);
 }
