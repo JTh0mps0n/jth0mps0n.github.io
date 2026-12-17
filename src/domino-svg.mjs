@@ -12,7 +12,7 @@ const PIP_AREA = HALF - PIP_INSET * 2;
 const DIVIDER_FRACTION = 0.72;
 
 const SCATTER = [
-  { front: 6, rear: 9, top: "10%", side: "left", offset: "-124px", turn: -24, size: 96 },
+  { front: 6, rear: 7, top: "10%", side: "left", offset: "-124px", turn: -24, size: 96 },
   { front: 3, rear: 9, top: "30%", side: "right", offset: "-112px", turn: 18, size: 88 },
   { front: 4, rear: 5, top: "54%", side: "left", offset: "-108px", turn: 14, size: 84 },
   { front: 1, rear: 8, top: "78%", side: "right", offset: "-120px", turn: -16, size: 96 },
