@@ -164,6 +164,16 @@ describe("built site", () => {
     assert.ok(html.includes(`<a href="${app.feedbackUrl}">Feedback`));
   });
 
+  test("every page opts in to page transitions, so a link between any two pages animates", () => {
+    const stylesheet = readFileSync(join(REPO_ROOT, "assets/css/site.css"), "utf8");
+    assert.match(stylesheet, /@view-transition\s*\{\s*navigation:\s*auto;\s*\}/);
+    for (const path of ["/", "/apps/mexican-train/", "/apps/mexican-train/privacy/", "/404.html"]) {
+      const html = readFileSync(filePathFor(outputDir, path), "utf8");
+      assert.ok(html.includes('href="/assets/css/site.css"'), `${path} loads the stylesheet with the opt-in`);
+      assert.ok(html.includes('src="/assets/js/page-transition.js"'), `${path} records where the click came from`);
+    }
+  });
+
   test("pages without a theme keep the site's own look", () => {
     for (const path of ["/", "/404.html"]) {
       const html = readFileSync(filePathFor(outputDir, path), "utf8");
