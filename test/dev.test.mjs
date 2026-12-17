@@ -41,7 +41,7 @@ test("content types come from the extension, with a safe fallback", () => {
 
 test("the reload script is added just before the closing body tag", () => {
   const injected = injectReloadScript("<html><body><p>hi</p></body></html>");
-  assert.match(injected, /<p>hi<\/p><script>new EventSource\("\/__reload"\)[^<]*<\/script>\n<\/body><\/html>$/);
+  assert.match(injected, /<p>hi<\/p><script>[\s\S]*new EventSource\("\/__reload"\)[\s\S]*<\/script>\n<\/body><\/html>$/);
 });
 
 test("a page without a body tag still receives the reload script", () => {
@@ -78,4 +78,15 @@ test("pages are always revalidated and other files are cached by their modified 
 
 test("the reload script refreshes styles and scripts before reloading the page", () => {
   assert.match(injectReloadScript("<body></body>"), /cache: "reload"[\s\S]*location\.reload\(\)/);
+});
+
+test("a hidden tab closes its reload stream and a shown tab reconnects, so open tabs never exhaust the browser's connections", () => {
+  const injected = injectReloadScript("<body></body>");
+  assert.match(injected, /visibilitychange/);
+  assert.match(injected, /stream\?\.close\(\)/);
+  assert.match(injected, /document\.hidden \? disconnect\(\) : connect\(\)/);
+});
+
+test("the page reloads only when the reported version differs from the one it last saw", () => {
+  assert.match(injectReloadScript("<body></body>"), /seenVersion !== null && seenVersion !== data/);
 });

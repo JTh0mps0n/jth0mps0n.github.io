@@ -12,7 +12,22 @@ const DEFAULT_PORT = 8127;
 const WATCHED_DIRECTORIES = ["src", "assets"];
 const REBUILD_DEBOUNCE_MS = 120;
 const RELOAD_ENDPOINT = "/__reload";
-const RELOAD_SNIPPET = `<script>new EventSource("${RELOAD_ENDPOINT}").onmessage = () => Promise.all([...document.querySelectorAll("link[rel=stylesheet],script[src]")].map((element) => fetch(element.href || element.src, { cache: "reload" }))).finally(() => location.reload());</script>`;
+// Browsers allow about six connections per host, and each open stream uses one. Only a visible tab keeps its stream, so many tabs cannot starve page loads.
+const RELOAD_SNIPPET = `<script>(() => {
+  let stream = null;
+  let seenVersion = null;
+  const refreshThenReload = () => Promise.all([...document.querySelectorAll("link[rel=stylesheet],script[src]")].map((element) => fetch(element.href || element.src, { cache: "reload" }))).finally(() => location.reload());
+  const connect = () => {
+    stream = new EventSource("${RELOAD_ENDPOINT}");
+    stream.onmessage = ({ data }) => {
+      if (seenVersion !== null && seenVersion !== data) refreshThenReload();
+      seenVersion = data;
+    };
+  };
+  const disconnect = () => { stream?.close(); stream = null; };
+  document.addEventListener("visibilitychange", () => (document.hidden ? disconnect() : connect()));
+  if (!document.hidden) connect();
+})();</script>`;
 
 const CONTENT_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -93,11 +108,12 @@ function startWatching(onChange) {
 
 function startServer(port) {
   const listeners = new Set();
+  let version = 0;
 
   const server = createServer((request, response) => {
     if (request.url === RELOAD_ENDPOINT) {
       response.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-store", Connection: "keep-alive" });
-      response.write("retry: 500\n\n");
+      response.write(`retry: 500\ndata: ${version}\n\n`);
       listeners.add(response);
       request.on("close", () => listeners.delete(response));
       return;
@@ -140,7 +156,10 @@ function startServer(port) {
   });
 
   server.listen(port, HOST, () => console.log(`Serving http://${HOST}:${port} (rebuilds and reloads on changes to ${WATCHED_DIRECTORIES.join(", ")})`));
-  return () => listeners.forEach((response) => response.write("data: reload\n\n"));
+  return () => {
+    version += 1;
+    listeners.forEach((response) => response.write(`data: ${version}\n\n`));
+  };
 }
 
 if (process.argv[1] && join(process.argv[1]) === fileURLToPath(import.meta.url)) {
