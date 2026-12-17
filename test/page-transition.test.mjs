@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { isOverlayClick, originOfActivation, revealCenter, shouldAnimate, styleOf } from "../assets/js/page-transition.js";
+import { isOverlayClick, isPlainNavigationClick, originOfActivation, revealCenter, shouldAnimate, styleOf } from "../assets/js/page-transition.js";
 
 describe("where the next page grows from", () => {
   test("a mouse or touch click grows from the click", () => {
@@ -51,5 +51,24 @@ describe("clicks while a page transition plays", () => {
 
   test("a click that lands on a link or any other element is a normal click", () => {
     assert.equal(isOverlayClick({ tag: "a" }, root), false);
+  });
+});
+
+describe("which clicks set where the next page grows from", () => {
+  const link = { target: "", hasAttribute: () => false };
+  const click = (overrides) => ({ button: 0, ctrlKey: false, metaKey: false, shiftKey: false, altKey: false, ...overrides });
+
+  test("a plain left click on a link that opens in this tab does", () => {
+    assert.equal(isPlainNavigationClick(click({}), link), true);
+  });
+
+  test("a click with a modifier key does not, since it opens elsewhere", () => {
+    for (const key of ["ctrlKey", "metaKey", "shiftKey", "altKey"]) assert.equal(isPlainNavigationClick(click({ [key]: true }), link), false, key);
+  });
+
+  test("a non-primary button, a new-tab link and a download do not", () => {
+    assert.equal(isPlainNavigationClick(click({ button: 1 }), link), false);
+    assert.equal(isPlainNavigationClick(click({}), { ...link, target: "_blank" }), false);
+    assert.equal(isPlainNavigationClick(click({}), { ...link, hasAttribute: (name) => name === "download" }), false);
   });
 });

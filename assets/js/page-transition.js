@@ -63,9 +63,15 @@ function rememberStyle(event) {
   if (event.viewTransition) ignoreOutcome(event.viewTransition);
 }
 
+// Only a plain click that navigates this tab should set where the next page grows from.
+export function isPlainNavigationClick(event, link) {
+  const modified = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+  return !modified && event.button === 0 && link.target !== "_blank" && !link.hasAttribute("download");
+}
+
 function rememberOrigin(event) {
   const link = event.target.closest?.("a[href]");
-  if (!link || link.origin !== location.origin) return;
+  if (!link || link.origin !== location.origin || !isPlainNavigationClick(event, link)) return;
   sessionStorage.setItem(ORIGIN_KEY, JSON.stringify(originOfActivation(event, link.getBoundingClientRect())));
 }
 

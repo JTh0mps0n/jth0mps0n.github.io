@@ -285,6 +285,7 @@ function startTrain(footer) {
   let elapsed = 0;
   let lastFrame = 0;
   let running = false;
+  let pendingFrame = 0;
   let visible = false;
 
   const draw = () => {
@@ -306,7 +307,7 @@ function startTrain(footer) {
 
   const frame = (now) => {
     if (!running) return;
-    requestAnimationFrame(frame);
+    pendingFrame = requestAnimationFrame(frame);
     elapsed += Math.min((now - lastFrame) / 1000, MAX_STEP_SECONDS);
     lastFrame = now;
     draw();
@@ -317,9 +318,10 @@ function startTrain(footer) {
     if (shouldRun && !running) {
       running = true;
       lastFrame = performance.now();
-      requestAnimationFrame(frame);
+      pendingFrame = requestAnimationFrame(frame);
     } else if (!shouldRun) {
       running = false;
+      cancelAnimationFrame(pendingFrame);
     }
   };
 
