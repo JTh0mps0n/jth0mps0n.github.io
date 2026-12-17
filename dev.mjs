@@ -12,7 +12,7 @@ const DEFAULT_PORT = 8127;
 const WATCHED_DIRECTORIES = ["src", "assets"];
 const REBUILD_DEBOUNCE_MS = 120;
 const RELOAD_ENDPOINT = "/__reload";
-const RELOAD_SNIPPET = `<script>new EventSource("${RELOAD_ENDPOINT}").onmessage = () => location.reload();</script>`;
+const RELOAD_SNIPPET = `<script>new EventSource("${RELOAD_ENDPOINT}").onmessage = () => Promise.all([...document.querySelectorAll("link[rel=stylesheet],script[src]")].map((element) => fetch(element.href || element.src, { cache: "reload" }))).finally(() => location.reload());</script>`;
 
 const CONTENT_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -60,6 +60,12 @@ export function parseRange(header, size) {
   return start <= end && start < size ? { start, end } : null;
 }
 
+// Pages are always refetched; other files are cached by their modified time, as a real host serves them,
+// because refetching every stylesheet on each navigation makes the browser skip page transitions.
+export function cacheHeadersFor(file) {
+  return extname(file) === ".html" ? { "Cache-Control": "no-cache" } : { "Last-Modified": statSync(file).mtime.toUTCString() };
+}
+
 export function injectReloadScript(html) {
   return html.includes("</body>") ? html.replace("</body>", `${RELOAD_SNIPPET}\n</body>`) : html + RELOAD_SNIPPET;
 }
@@ -99,7 +105,7 @@ function startServer(port) {
 
     const file = resolveRequestFile(REPO_ROOT, request.url);
     const found = file && existsSync(file) && statSync(file).isFile();
-    const headers = { "Content-Type": contentTypeFor(found ? file : "404.html"), "Cache-Control": "no-store" };
+    const headers = { "Content-Type": contentTypeFor(found ? file : "404.html"), ...cacheHeadersFor(found ? file : join(REPO_ROOT, "404.html")) };
 
     if (!found) {
       const notFoundPage = join(REPO_ROOT, "404.html");

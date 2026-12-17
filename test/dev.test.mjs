@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
-import { join } from "node:path";
+import { statSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { contentTypeFor, injectReloadScript, parseRange, resolveRequestFile } from "../dev.mjs";
+import { fileURLToPath } from "node:url";
+import { cacheHeadersFor, contentTypeFor, injectReloadScript, parseRange, resolveRequestFile } from "../dev.mjs";
 
 const ROOT = "/site";
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("the root and directory addresses map to their index page", () => {
   assert.equal(resolveRequestFile(ROOT, "/"), join(ROOT, "index.html"));
@@ -65,4 +68,14 @@ test("missing, malformed or unsatisfiable ranges give nothing", () => {
   assert.equal(parseRange("bytes=-", 1000), null);
   assert.equal(parseRange("bytes=1000-1200", 1000), null);
   assert.equal(parseRange("bytes=50-10", 1000), null);
+});
+
+test("pages are always revalidated and other files are cached by their modified time", () => {
+  assert.deepEqual(cacheHeadersFor(join(REPO_ROOT, "index.html")), { "Cache-Control": "no-cache" });
+  const stylesheet = join(REPO_ROOT, "assets/css/site.css");
+  assert.equal(cacheHeadersFor(stylesheet)["Last-Modified"], statSync(stylesheet).mtime.toUTCString());
+});
+
+test("the reload script refreshes styles and scripts before reloading the page", () => {
+  assert.match(injectReloadScript("<body></body>"), /cache: "reload"[\s\S]*location\.reload\(\)/);
 });
