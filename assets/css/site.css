@@ -183,7 +183,7 @@ img { max-width: 100%; height: auto; }
 .app-carousel__dots button { position: relative; width: 28px; height: 44px; border: 0; background: none; cursor: pointer; }
 .app-carousel__dots button::after { content: ""; position: absolute; inset: 50% 8px auto; height: 8px; margin-top: -4px; border-radius: 99px; background: var(--line); transition: background 0.2s ease, inset 0.2s ease; }
 .app-carousel__dots button[aria-current="true"]::after { background: var(--accent); inset-inline: 2px; }
-.title-line { display: block; }
+.title-line { display: block; font-size: 0.727em; font-weight: 400; }
 .app-note { margin: 0; border-left: 3px solid var(--accent); padding: 6px 0 6px 18px; color: var(--dim); max-width: 40em; }
 .app-note a { color: var(--fg); text-underline-offset: 4px; }
 .button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 20px; border-radius: 12px; font-size: 14px; text-decoration: none; border: 1px solid var(--line); }

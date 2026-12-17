@@ -58,9 +58,13 @@ function appPages(app) {
   ];
 }
 
+function cardStyles(apps) {
+  return [...new Set(apps.flatMap((app) => THEMES[app.theme]?.styles ?? []))];
+}
+
 export function buildPages({ site, apps }) {
   return [
-    { path: "/", title: site.homeTitle, scripts: HOME_SCRIPTS, body: homePage(site, apps) },
+    { path: "/", title: site.homeTitle, scripts: HOME_SCRIPTS, styles: cardStyles(apps), body: homePage(site, apps) },
     ...apps.flatMap(appPages),
     { path: "/404.html", title: "Page not found", body: proseArticle(markdownToHtml(NOT_FOUND_BODY)) },
   ];

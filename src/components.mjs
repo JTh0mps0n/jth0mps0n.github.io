@@ -65,7 +65,7 @@ function phoneArt(app) {
 }
 
 export function appCard(app) {
-  const modifier = app.demoVideo ? " app-card--demo" : "";
+  const modifier = (app.demoVideo ? " app-card--demo" : "") + (app.theme ? ` app-card--${app.theme}` : "");
   const art = app.demoVideo ? phoneArt(app) : "";
   const screenColor = app.demoBackground ? ` --screen: ${esc(app.demoBackground)};` : "";
   return `<a class="app-card${modifier}" href="${appPath(app)}" style="--tint: ${esc(app.tint)}; --ink: ${esc(app.ink)};${screenColor}">

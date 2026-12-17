@@ -85,7 +85,7 @@ describe("built site", () => {
     const withClip = card({});
     assert.match(withClip, /<span class="phone">[\s\S]*<video class="phone__video" src="\/assets\/video\/mexican-train\/demo\.mp4" poster="\/assets\/video\/mexican-train\/poster\.jpg" muted loop playsinline/);
     assert.ok(withClip.includes('src="/assets/js/app-cards.js"'));
-    assert.match(withClip, /class="app-card app-card--demo"/);
+    assert.match(withClip, /class="app-card app-card--demo app-card--dominoes"/);
     assert.match(withClip, /--screen: #FDE7A1;/);
     assert.match(withClip, /<li class="scroller__item scroller__item--wide">/);
     assert.doesNotMatch(card({ demoVideo: "", demoPoster: "" }), /<video|app-card--demo|scroller__item--wide/);
@@ -180,14 +180,27 @@ describe("built site", () => {
     }
   });
 
+  test("the home page's app card wears the app's theme without changing the page's own look", () => {
+    const html = readFileSync(filePathFor(outputDir, "/"), "utf8");
+    assert.ok(html.includes('<link rel="stylesheet" href="/assets/css/theme-dominoes.css">'));
+    assert.match(html, /class="app-card app-card--demo app-card--dominoes"/);
+  });
+
   test("pages without a theme keep the site's own look", () => {
     for (const path of ["/", "/404.html"]) {
       const html = readFileSync(filePathFor(outputDir, path), "utf8");
       assert.match(html, /<body>/, path);
-      assert.ok(!html.includes("theme-dominoes"), path);
+      assert.ok(!html.includes("theme-dominoes\""), path);
       assert.ok(!html.includes("domino-chain"), path);
       assert.ok(html.includes('name="theme-color" content="#f5f7fb"'), path);
     }
+  });
+
+  test("scrolling past the page ends keeps the wave's ground color below and the sky above", () => {
+    const css = readFileSync(join(REPO_ROOT, "assets/css/theme-dominoes.css"), "utf8");
+    assert.match(css, /html:has\(body\.theme-dominoes\) \{ background: var\(--wave-ground, #028F76\); \}/);
+    assert.match(css, /body\.theme-dominoes::before \{[^}]*bottom: 100%/);
+    assert.ok(readFileSync(join(REPO_ROOT, "assets/img/wave-footer.svg"), "utf8").includes('stop-color="#028F76"'));
   });
 
   test("the theme's files exist", () => {

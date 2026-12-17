@@ -18,7 +18,7 @@ const ACCENTS = {
     { front: 2, rear: 5, place: "hero-right", turn: 22 },
   ],
   features: [
-    { front: 3, rear: 9, place: "features-top", turn: 18 },
+    { front: 3, rear: 9, place: "features-top", turn: -18 },
     { front: 4, rear: 5, place: "features-side", turn: 14 },
   ],
   data: [{ front: 1, rear: 8, place: "data", turn: -16 }],
