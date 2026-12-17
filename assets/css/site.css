@@ -111,7 +111,7 @@ img { max-width: 100%; height: auto; }
 }
 .app-card:focus-visible { transform: translateY(-4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 12%, transparent), 0 22px 36px -18px color-mix(in srgb, var(--ink) 65%, transparent); }
 
-.app-card__body { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 24px; }
+.app-card__body { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 24px; transition: opacity 0.45s ease; }
 .app-card__icon { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 14px; box-shadow: 0 8px 16px -10px var(--ink); }
 .app-card__name { font-size: 26px; line-height: 1.15; font-weight: 700; }
 .app-card__tagline { font-size: 17px; line-height: 1.45; }
@@ -134,6 +134,7 @@ img { max-width: 100%; height: auto; }
 .phone__screen { display: block; box-sizing: border-box; width: 100%; padding-top: 14px; border-radius: 24px; overflow: hidden; line-height: 0; background: var(--screen, var(--tint)); }
 .phone__video { display: block; width: 100%; aspect-ratio: 480 / 1040; }
 .app-card.is-playing .phone { transform: translateY(-150px); }
+.app-card.is-playing .app-card__body { opacity: 0.3; }
 
 /* Prose (app pages, policy) */
 .prose { padding-top: 40px; }
@@ -178,6 +179,7 @@ img { max-width: 100%; height: auto; }
   .app-card--demo .app-card__art { height: auto; }
   .app-card--demo .phone { left: auto; right: 17px; margin-left: 0; bottom: -174px; }
   .app-card.is-playing .phone { transform: translateY(-40px); }
+  .app-card.is-playing .app-card__body { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
