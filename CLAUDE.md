@@ -17,7 +17,8 @@ Never edit `index.html`, `404.html` or anything under `apps/` by hand; edit `src
 |---|---|
 | Home page headline, typed words, intro, section label; header links; footer year; contact links | `src/site.json` |
 | App name, tagline, card colors, store link | `src/apps.json` |
-| An app's page body and privacy policy | `src/content/<id>/description.md` and `privacy.md` |
+| An app page's feature list, free-vs-unlock table and data note | `src/content/<id>/page.json` |
+| An app's privacy policy | `src/content/<id>/privacy.md` |
 | Markup and layout | `src/components.mjs`, `src/layout.mjs`, `assets/css/site.css` |
 
 There is no CI build: GitHub Actions minutes are limited, so the build and tests run locally. Moving them into a workflow is tracked in the backlog.
@@ -25,7 +26,7 @@ There is no CI build: GitHub Actions minutes are limited, so the build and tests
 ## Test
 
 ```
-npm test             # markdown converter, typing timing, dev server helpers, built pages, links and assets, committed pages up to date, privacy policy text, app-ads.txt
+npm test             # markdown converter, typing timing, dev server helpers, built pages, links and assets, committed pages up to date, privacy policy text, app page content, app-ads.txt
 ```
 
 ## Checks run locally
@@ -34,9 +35,9 @@ Run `npm run build` and `npm test` before opening a PR and again before merging 
 
 ## Adding an app
 
-1. Add the icon at `assets/img/apps/<id>/icon-512.png`, and optionally a short demo clip and poster under `assets/video/<id>/` (the card plays it on hover; set `demoVideo` and `demoPoster` in `src/apps.json`).
+1. Add the icon at `assets/img/apps/<id>/icon-512.png`, and optionally a short demo clip and poster under `assets/video/<id>/` (the card plays it on hover or scroll, and the app page loops it in a phone frame; set `demoVideo`, `demoPoster` and `demoBackground`, the video's top-edge color, in `src/apps.json`).
 2. Add an entry to `src/apps.json`. Leave `appStoreUrl` empty until the listing is live; the page and card then say "coming soon".
-3. Add `src/content/<id>/description.md` and `src/content/<id>/privacy.md`.
+3. Add `src/content/<id>/page.json` (features, plans table, data note; copy an existing one) and `src/content/<id>/privacy.md`.
 4. `npm run build`, then `npm test`.
 
 Keep `app-ads.txt` at the root and each app's privacy policy at `/apps/<id>/privacy/`; those addresses are entered in AdMob and App Store Connect.

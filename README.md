@@ -7,7 +7,7 @@ Justin Thompson's developer site, served with GitHub Pages: a home page, a page 
 | Path | What it is |
 |---|---|
 | `src/site.json`, `src/apps.json` | Home page text, site details and the list of apps |
-| `src/content/<app>/` | An app's description and privacy policy, as Markdown |
+| `src/content/<app>/` | An app page's content (`page.json`) and its privacy policy (Markdown) |
 | `src/*.mjs`, `build.mjs` | The page generator |
 | `dev.mjs` | Preview server that rebuilds and reloads the browser (`npm run dev`) |
 | `index.html`, `404.html`, `apps/` | Generated pages; do not edit by hand |
