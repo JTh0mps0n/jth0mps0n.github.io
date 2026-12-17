@@ -11,13 +11,14 @@
   <meta property="og:title" content="Mexican Train Scan &amp; Score · Justin Thompson">
   <meta property="og:description" content="Keep score for Mexican Train dominoes. Point the camera at your hand and the app counts the pips for you, or enter scores by hand.">
   <meta property="og:url" content="https://jth0mps0n.github.io/apps/mexican-train/">
-  <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFEAAD">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bea'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EJT%3C/text%3E%3C/svg%3E">
   <link rel="preload" href="/assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/theme-dominoes.css">
+  <script type="module" blocking="render" src="/assets/js/page-transition.js"></script>
 </head>
-<body>
+<body class="theme-dominoes">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
   <div class="wrap site-header__inner">
@@ -29,6 +30,28 @@
 </header>
   <main id="main">
     <article class="wrap app-page" style="--ink: #1B2438; --tint: #FEE9AB; --screen: #FDE7A1;">
+  <div class="domino-scatter" aria-hidden="true">
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false" style="top:4%;left:-70px;width:96px;--turn:-24deg">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="13.37" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="13.37" cy="30" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="30" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="30" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="30" r="3.12" fill="#ACACAC"/><circle cx="13.37" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="77.9" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="90" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="102.1" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="77.9" cy="42.1" r="4.03" fill="#FCC420"/><circle cx="90" cy="42.1" r="4.03" fill="#FCC420"/><circle cx="102.1" cy="42.1" r="4.03" fill="#FCC420"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false" style="top:30%;right:-64px;width:88px;--turn:18deg">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="17.9" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="17.9" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="77.9" cy="17.9" r="4.03" fill="#E84838"/><circle cx="90" cy="30" r="4.03" fill="#E84838"/><circle cx="102.1" cy="42.1" r="4.03" fill="#E84838"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false" style="top:54%;left:-56px;width:84px;--turn:14deg">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="42.1" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="30" cy="30" r="4.03" fill="#4068FC"/><circle cx="17.9" cy="42.1" r="4.03" fill="#4068FC"/><circle cx="42.1" cy="42.1" r="4.03" fill="#4068FC"/><circle cx="73.37" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="84.46" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="95.54" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="106.63" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="73.37" cy="30" r="3.12" fill="#EC9C44"/><circle cx="106.63" cy="30" r="3.12" fill="#EC9C44"/><circle cx="73.37" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="84.46" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="95.54" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="106.63" cy="42.1" r="3.12" fill="#EC9C44"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false" style="top:78%;right:-72px;width:96px;--turn:-16deg">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="30" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="42.1" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="17.9" cy="30" r="3.78" fill="#54F4B4"/><circle cx="42.1" cy="30" r="3.78" fill="#54F4B4"/><circle cx="17.9" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="30" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="42.1" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="90" cy="30" r="4.03" fill="#A8E0FC"/>
+</svg>
+</div>
   <header class="app-top">
     <div class="app-top__copy">
       <img class="app-top__icon" src="/assets/img/apps/mexican-train/icon-512.png" width="96" height="96" alt="">
@@ -46,6 +69,38 @@
     </span></div>
   </header>
 
+  <div class="domino-chain" aria-hidden="true">
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="30" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="42.1" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="17.9" cy="42.1" r="4.03" fill="#FCC420"/><circle cx="30" cy="42.1" r="4.03" fill="#FCC420"/><circle cx="42.1" cy="42.1" r="4.03" fill="#FCC420"/><circle cx="77.9" cy="17.9" r="4.03" fill="#E84838"/><circle cx="90" cy="30" r="4.03" fill="#E84838"/><circle cx="102.1" cy="42.1" r="4.03" fill="#E84838"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="4.03" fill="#E84838"/><circle cx="30" cy="30" r="4.03" fill="#E84838"/><circle cx="42.1" cy="42.1" r="4.03" fill="#E84838"/><circle cx="77.9" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="90" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="102.1" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="77.9" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="90" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="102.1" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="77.9" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="90" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="102.1" cy="42.1" r="3.78" fill="#8C6C9C"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="17.9" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="17.9" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="73.37" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="84.46" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="95.54" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="106.63" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="73.37" cy="30" r="3.12" fill="#ACACAC"/><circle cx="84.46" cy="30" r="3.12" fill="#ACACAC"/><circle cx="95.54" cy="30" r="3.12" fill="#ACACAC"/><circle cx="106.63" cy="30" r="3.12" fill="#ACACAC"/><circle cx="73.37" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="84.46" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="95.54" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="106.63" cy="42.1" r="3.12" fill="#ACACAC"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="13.37" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="13.37" cy="30" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="30" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="30" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="30" r="3.12" fill="#ACACAC"/><circle cx="13.37" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="77.9" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="102.1" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="90" cy="30" r="4.03" fill="#4068FC"/><circle cx="77.9" cy="42.1" r="4.03" fill="#4068FC"/><circle cx="102.1" cy="42.1" r="4.03" fill="#4068FC"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="42.1" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="30" cy="30" r="4.03" fill="#4068FC"/><circle cx="17.9" cy="42.1" r="4.03" fill="#4068FC"/><circle cx="42.1" cy="42.1" r="4.03" fill="#4068FC"/><circle cx="90" cy="30" r="4.03" fill="#A8E0FC"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="30" cy="30" r="4.03" fill="#A8E0FC"/><circle cx="77.9" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="90" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="102.1" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="77.9" cy="30" r="3.78" fill="#54F4B4"/><circle cx="102.1" cy="30" r="3.78" fill="#54F4B4"/><circle cx="77.9" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="90" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="102.1" cy="42.1" r="3.78" fill="#54F4B4"/>
+</svg>
+</div>
   <section class="app-block app-carousel" aria-labelledby="app-features" aria-roledescription="carousel">
     <h2 class="label mono" id="app-features">key features</h2>
     <div class="app-carousel__track" tabindex="0" aria-label="key features">
@@ -104,6 +159,38 @@
       <button type="button" class="app-carousel__button" data-direction="1" aria-label="Next feature"><svg class="icon icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
     </div>
   </section>
+  <div class="domino-chain" aria-hidden="true">
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="4.03" fill="#905800"/><circle cx="42.1" cy="17.9" r="4.03" fill="#905800"/><circle cx="17.9" cy="42.1" r="4.03" fill="#905800"/><circle cx="42.1" cy="42.1" r="4.03" fill="#905800"/><circle cx="73.37" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="84.46" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="95.54" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="106.63" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="73.37" cy="30" r="3.12" fill="#EC9C44"/><circle cx="106.63" cy="30" r="3.12" fill="#EC9C44"/><circle cx="73.37" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="84.46" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="95.54" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="106.63" cy="42.1" r="3.12" fill="#EC9C44"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="13.37" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="24.46" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="35.54" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="46.63" cy="17.9" r="3.12" fill="#EC9C44"/><circle cx="13.37" cy="30" r="3.12" fill="#EC9C44"/><circle cx="46.63" cy="30" r="3.12" fill="#EC9C44"/><circle cx="13.37" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="24.46" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="35.54" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="46.63" cy="42.1" r="3.12" fill="#EC9C44"/><circle cx="77.9" cy="17.9" r="4.03" fill="#64C404"/><circle cx="102.1" cy="42.1" r="4.03" fill="#64C404"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="4.03" fill="#64C404"/><circle cx="42.1" cy="42.1" r="4.03" fill="#64C404"/><circle cx="77.9" cy="17.9" r="3.78" fill="#FC6CF0"/><circle cx="90" cy="17.9" r="3.78" fill="#FC6CF0"/><circle cx="102.1" cy="17.9" r="3.78" fill="#FC6CF0"/><circle cx="90" cy="30" r="3.78" fill="#FC6CF0"/><circle cx="77.9" cy="42.1" r="3.78" fill="#FC6CF0"/><circle cx="90" cy="42.1" r="3.78" fill="#FC6CF0"/><circle cx="102.1" cy="42.1" r="3.78" fill="#FC6CF0"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="3.78" fill="#FC6CF0"/><circle cx="30" cy="17.9" r="3.78" fill="#FC6CF0"/><circle cx="42.1" cy="17.9" r="3.78" fill="#FC6CF0"/><circle cx="30" cy="30" r="3.78" fill="#FC6CF0"/><circle cx="17.9" cy="42.1" r="3.78" fill="#FC6CF0"/><circle cx="30" cy="42.1" r="3.78" fill="#FC6CF0"/><circle cx="42.1" cy="42.1" r="3.78" fill="#FC6CF0"/><circle cx="73.37" cy="17.9" r="3.12" fill="#784498"/><circle cx="84.46" cy="17.9" r="3.12" fill="#784498"/><circle cx="95.54" cy="17.9" r="3.12" fill="#784498"/><circle cx="106.63" cy="17.9" r="3.12" fill="#784498"/><circle cx="73.37" cy="30" r="3.12" fill="#784498"/><circle cx="90" cy="30" r="3.12" fill="#784498"/><circle cx="106.63" cy="30" r="3.12" fill="#784498"/><circle cx="73.37" cy="42.1" r="3.12" fill="#784498"/><circle cx="84.46" cy="42.1" r="3.12" fill="#784498"/><circle cx="95.54" cy="42.1" r="3.12" fill="#784498"/><circle cx="106.63" cy="42.1" r="3.12" fill="#784498"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="13.37" cy="17.9" r="3.12" fill="#784498"/><circle cx="24.46" cy="17.9" r="3.12" fill="#784498"/><circle cx="35.54" cy="17.9" r="3.12" fill="#784498"/><circle cx="46.63" cy="17.9" r="3.12" fill="#784498"/><circle cx="13.37" cy="30" r="3.12" fill="#784498"/><circle cx="30" cy="30" r="3.12" fill="#784498"/><circle cx="46.63" cy="30" r="3.12" fill="#784498"/><circle cx="13.37" cy="42.1" r="3.12" fill="#784498"/><circle cx="24.46" cy="42.1" r="3.12" fill="#784498"/><circle cx="35.54" cy="42.1" r="3.12" fill="#784498"/><circle cx="46.63" cy="42.1" r="3.12" fill="#784498"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="77.9" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="90" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="102.1" cy="17.9" r="4.03" fill="#FCC420"/><circle cx="77.9" cy="42.1" r="4.03" fill="#FCC420"/><circle cx="90" cy="42.1" r="4.03" fill="#FCC420"/><circle cx="102.1" cy="42.1" r="4.03" fill="#FCC420"/>
+</svg>
+</div>
   <section class="app-block" aria-labelledby="app-plans">
       <h2 class="label mono" id="app-plans">free vs unlock</h2>
       <table class="app-plans" aria-labelledby="app-plans">
@@ -116,6 +203,38 @@
         </tbody>
       </table>
     </section>
+  <div class="domino-chain" aria-hidden="true">
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="13.37" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="17.9" r="3.12" fill="#ACACAC"/><circle cx="13.37" cy="30" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="30" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="30" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="30" r="3.12" fill="#ACACAC"/><circle cx="13.37" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="24.46" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="35.54" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="46.63" cy="42.1" r="3.12" fill="#ACACAC"/><circle cx="77.9" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="102.1" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="90" cy="30" r="4.03" fill="#4068FC"/><circle cx="77.9" cy="42.1" r="4.03" fill="#4068FC"/><circle cx="102.1" cy="42.1" r="4.03" fill="#4068FC"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="42.1" cy="17.9" r="4.03" fill="#4068FC"/><circle cx="30" cy="30" r="4.03" fill="#4068FC"/><circle cx="17.9" cy="42.1" r="4.03" fill="#4068FC"/><circle cx="42.1" cy="42.1" r="4.03" fill="#4068FC"/><circle cx="77.9" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="90" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="102.1" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="77.9" cy="30" r="3.78" fill="#54F4B4"/><circle cx="102.1" cy="30" r="3.78" fill="#54F4B4"/><circle cx="77.9" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="90" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="102.1" cy="42.1" r="3.78" fill="#54F4B4"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="30" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="42.1" cy="17.9" r="3.78" fill="#54F4B4"/><circle cx="17.9" cy="30" r="3.78" fill="#54F4B4"/><circle cx="42.1" cy="30" r="3.78" fill="#54F4B4"/><circle cx="17.9" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="30" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="42.1" cy="42.1" r="3.78" fill="#54F4B4"/><circle cx="77.9" cy="17.9" r="4.03" fill="#E84838"/><circle cx="90" cy="30" r="4.03" fill="#E84838"/><circle cx="102.1" cy="42.1" r="4.03" fill="#E84838"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="4.03" fill="#E84838"/><circle cx="30" cy="30" r="4.03" fill="#E84838"/><circle cx="42.1" cy="42.1" r="4.03" fill="#E84838"/><circle cx="77.9" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="90" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="102.1" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="77.9" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="90" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="102.1" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="77.9" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="90" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="102.1" cy="42.1" r="3.78" fill="#8C6C9C"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="17.9" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="17.9" r="3.78" fill="#8C6C9C"/><circle cx="17.9" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="30" r="3.78" fill="#8C6C9C"/><circle cx="17.9" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="30" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="42.1" cy="42.1" r="3.78" fill="#8C6C9C"/><circle cx="90" cy="30" r="4.03" fill="#A8E0FC"/>
+</svg>
+<svg class="domino" viewBox="0 0 120 60" aria-hidden="true" focusable="false">
+<rect x="1.5" y="1.5" width="117" height="57" rx="12" fill="#FFFFED" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<line x1="60" y1="8.4" x2="60" y2="51.6" stroke="rgba(0,0,0,0.7)" stroke-width="3"/>
+<circle cx="30" cy="30" r="4.03" fill="#A8E0FC"/><circle cx="77.9" cy="17.9" r="4.03" fill="#905800"/><circle cx="102.1" cy="17.9" r="4.03" fill="#905800"/><circle cx="77.9" cy="42.1" r="4.03" fill="#905800"/><circle cx="102.1" cy="42.1" r="4.03" fill="#905800"/>
+</svg>
+</div>
   <section class="app-block" aria-labelledby="app-data">
       <h2 class="label mono" id="app-data">your data</h2>
       <p class="app-note">Games, scores and scan photos stay on your device. Scanning happens on the phone, and we don't run servers, so we never receive your games, names or photos. <a href="/apps/mexican-train/privacy/">Read the privacy policy <svg class="icon icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
@@ -137,5 +256,6 @@
 </footer>
   <script type="module" src="/assets/js/app-carousel.js"></script>
   <script type="module" src="/assets/js/app-demo.js"></script>
+  <script type="module" src="/assets/js/domino-train.js"></script>
 </body>
 </html>

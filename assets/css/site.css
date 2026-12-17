@@ -235,3 +235,15 @@ img { max-width: 100%; height: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .scroller { scroll-behavior: auto; }
 }
+
+/* Moving between pages: the new page grows from where you clicked over the old one. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: page-reveal 0.75s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+@keyframes page-reveal {
+  from { clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
+  to { clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

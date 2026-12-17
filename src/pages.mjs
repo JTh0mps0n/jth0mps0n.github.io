@@ -8,6 +8,15 @@ const SOURCE_DIR = dirname(fileURLToPath(import.meta.url));
 const HOME_SCRIPTS = ["/assets/js/roles.js", "/assets/js/app-cards.js"];
 const CAROUSEL_SCRIPT = "/assets/js/app-carousel.js";
 const DEMO_SCRIPT = "/assets/js/app-demo.js";
+const THEMES = {
+  dominoes: {
+    bodyClass: "theme-dominoes",
+    styles: ["/assets/css/theme-dominoes.css"],
+    scripts: ["/assets/js/domino-train.js"],
+    themeColor: "#FFEAAD",
+    decorated: true,
+  },
+};
 const NOT_FOUND_BODY = "# Page not found\n\nThat address doesn't lead anywhere. Head back to the [home page](/).";
 
 function readJson(name) {
@@ -27,13 +36,18 @@ export function loadSite() {
 }
 
 function appPages(app) {
+  const theme = THEMES[app.theme] ?? {};
+  const appScripts = app.demoVideo ? [CAROUSEL_SCRIPT, DEMO_SCRIPT] : [CAROUSEL_SCRIPT];
   return [
     {
       path: appPath(app),
       title: app.name,
       description: app.description,
-      scripts: app.demoVideo ? [CAROUSEL_SCRIPT, DEMO_SCRIPT] : [CAROUSEL_SCRIPT],
-      body: appPage(app, readPageContent(app.id)),
+      scripts: [...appScripts, ...(theme.scripts ?? [])],
+      styles: theme.styles,
+      bodyClass: theme.bodyClass,
+      themeColor: theme.themeColor,
+      body: appPage(app, readPageContent(app.id), { decorated: theme.decorated }),
     },
     {
       path: privacyPath(app),

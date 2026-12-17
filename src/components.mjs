@@ -1,3 +1,4 @@
+import { dominoChain, dominoScatter } from "./domino-svg.mjs";
 import { escapeHtml as esc } from "./html.mjs";
 import { icon } from "./icons.mjs";
 
@@ -153,10 +154,11 @@ function dataNote(app, { heading, text }) {
     </section>`;
 }
 
-export function appPage(app, content) {
+export function appPage(app, content, { decorated = false } = {}) {
   const phone = app.demoVideo ? `\n    <div class="app-phone" aria-hidden="true">${phoneFrame(app)}</div>` : "";
   const screenColor = app.demoBackground ? ` --screen: ${esc(app.demoBackground)};` : "";
   return `<article class="wrap app-page" style="--ink: ${esc(app.ink)}; --tint: ${esc(app.tint)};${screenColor}">
+  ${decorated ? dominoScatter() : ""}
   <header class="app-top">
     <div class="app-top__copy">
       <img class="app-top__icon" src="${esc(app.iconLarge)}" width="96" height="96" alt="">
@@ -169,8 +171,11 @@ export function appPage(app, content) {
     </div>${phone}
   </header>
 
+  ${decorated ? dominoChain(0) : ""}
   ${featureCarousel(app, content.features)}
+  ${decorated ? dominoChain(1) : ""}
   ${plansTable(content.plans)}
+  ${decorated ? dominoChain(2) : ""}
   ${dataNote(app, content.data)}
   <nav class="app-links mono" aria-label="${esc(app.name)} links">
     <a href="${privacyPath(app)}">Privacy policy ${icon("arrow")}</a>

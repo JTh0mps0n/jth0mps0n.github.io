@@ -20,13 +20,14 @@ Never edit `index.html`, `404.html` or anything under `apps/` by hand; edit `src
 | An app page's spec lines, feature carousel, free-vs-unlock table and data note | `src/content/<id>/page.json` |
 | An app's privacy policy | `src/content/<id>/privacy.md` |
 | Markup and layout | `src/components.mjs`, `src/layout.mjs`, `assets/css/site.css` |
+| An app page's own look (colors, type, menu bar, dominoes, train) | `assets/css/theme-<name>.css`, chosen by `theme` in `src/apps.json` and defined in `src/pages.mjs` |
 
 There is no CI build: GitHub Actions minutes are limited, so the build and tests run locally. Moving them into a workflow is tracked in the backlog.
 
 ## Test
 
 ```
-npm test             # markdown converter, typing timing, dev server helpers, built pages, links and assets, committed pages up to date, privacy policy text, app page content, app-ads.txt
+npm test             # markdown converter, typing timing, dev server helpers, built pages, links and assets, committed pages up to date, privacy policy text, app page content, app themes, domino and train logic, page transitions, app-ads.txt
 ```
 
 ## Checks run locally
@@ -38,7 +39,8 @@ Run `npm run build` and `npm test` before opening a PR and again before merging 
 1. Add the icon at `assets/img/apps/<id>/icon-512.png`, and optionally a short demo clip and poster under `assets/video/<id>/` (the card plays it on hover or scroll, and the app page loops it in a phone frame; set `demoVideo`, `demoPoster` and `demoBackground`, the video's top-edge color, in `src/apps.json`).
 2. Add an entry to `src/apps.json`. Leave `appStoreUrl` empty until the listing is live; the page and card then say "coming soon".
 3. Add `src/content/<id>/page.json` (spec lines, carousel features, plans table, data note; copy an existing one), one screen image per feature under `assets/img/apps/<id>/screens/`, and `src/content/<id>/privacy.md`.
-4. `npm run build`, then `npm test`.
+4. Optionally set `theme` in the app's entry to give its pages their own look: a theme names a body class, stylesheet, scripts and browser color in `THEMES` in `src/pages.mjs`. Pages move between each other with a view transition (`assets/js/page-transition.js`), so a themed page opens by growing from the click.
+5. `npm run build`, then `npm test`.
 
 Keep `app-ads.txt` at the root and each app's privacy policy at `/apps/<id>/privacy/`; those addresses are entered in AdMob and App Store Connect.
 

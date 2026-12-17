@@ -131,6 +131,34 @@ describe("built site", () => {
     assert.ok(html.includes('src="/assets/js/app-carousel.js"'));
   });
 
+  test("an app with a theme gets its body class, stylesheet, scripts, browser color and dominoes", () => {
+    const [app] = data.apps;
+    assert.equal(app.theme, "dominoes");
+    const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
+    assert.match(html, /<body class="theme-dominoes">/);
+    assert.ok(html.includes('<link rel="stylesheet" href="/assets/css/theme-dominoes.css">'));
+    assert.ok(html.includes('src="/assets/js/domino-train.js"'));
+    assert.match(html, /<meta name="theme-color" content="#FFEAAD">/);
+    assert.equal(html.split('class="domino-chain"').length - 1, 3);
+    assert.ok(html.includes('class="domino-scatter"'));
+  });
+
+  test("pages without a theme keep the site's own look", () => {
+    for (const path of ["/", "/apps/mexican-train/privacy/", "/404.html"]) {
+      const html = readFileSync(filePathFor(outputDir, path), "utf8");
+      assert.match(html, /<body>/, path);
+      assert.ok(!html.includes("theme-dominoes"), path);
+      assert.ok(!html.includes("domino-chain"), path);
+      assert.ok(html.includes('name="theme-color" content="#f5f7fb"'), path);
+    }
+  });
+
+  test("the theme's files exist", () => {
+    for (const file of ["assets/css/theme-dominoes.css", "assets/js/domino-train.js", "assets/img/wave-footer.svg", "assets/fonts/nunito.woff2"]) {
+      assert.ok(existsSync(join(REPO_ROOT, file)), file);
+    }
+  });
+
   test("a feature without a phone frame is shown as plain art", () => {
     const [app] = data.apps;
     const html = readFileSync(filePathFor(outputDir, `/apps/${app.id}/`), "utf8");
