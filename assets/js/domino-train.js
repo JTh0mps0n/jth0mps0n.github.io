@@ -38,7 +38,6 @@ export const TRAIN = {
 const STEAM = { puffs: 10, lifetime: 2.2, startDiameter: 8, growth: 20, peakOpacity: 0.75, riseRate: 14, driftRate: 4 };
 const CURVE_SAMPLES = 80;
 const RADIANS_PER_DEGREE = Math.PI / 180;
-const FRAME_INTERVAL_MS = 1000 / 30;
 const MAX_STEP_SECONDS = 0.1;
 const SEED_RANGE = 2 ** 32;
 const TRIP_SEED_STEP = 7919;
@@ -308,7 +307,6 @@ function startTrain(footer) {
   const frame = (now) => {
     if (!running) return;
     requestAnimationFrame(frame);
-    if (now - lastFrame < FRAME_INTERVAL_MS) return;
     elapsed += Math.min((now - lastFrame) / 1000, MAX_STEP_SECONDS);
     lastFrame = now;
     draw();
