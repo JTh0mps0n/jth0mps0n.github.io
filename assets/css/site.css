@@ -126,8 +126,8 @@ img { max-width: 100%; height: auto; }
   box-shadow: 0 24px 40px -14px color-mix(in srgb, var(--ink) 60%, transparent);
   transition: transform 0.3s ease;
 }
-.phone::before { content: ""; position: absolute; z-index: 1; top: 7px; left: 50%; width: 58px; height: 17px; border-radius: 99px; background: #05060a; transform: translateX(-50%); }
-.phone__screen { display: block; box-sizing: border-box; width: 100%; padding-top: 30px; border-radius: 24px; overflow: hidden; line-height: 0; background: var(--screen, var(--tint)); }
+.phone::before { content: ""; position: absolute; z-index: 1; top: 3px; left: 50%; width: 50px; height: 11px; border-radius: 99px; background: #05060a; transform: translateX(-50%); }
+.phone__screen { display: block; box-sizing: border-box; width: 100%; padding-top: 14px; border-radius: 24px; overflow: hidden; line-height: 0; background: var(--screen, var(--tint)); }
 .phone__video { display: block; width: 100%; aspect-ratio: 480 / 1040; }
 .app-card.is-playing .phone { transform: translateY(-8px); }
 
