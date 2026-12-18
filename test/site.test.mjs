@@ -202,6 +202,11 @@ describe("built site", () => {
     assert.ok(!readFileSync(filePathFor(outputDir, "/"), "utf8").includes("bounce-color.js"));
   });
 
+  test("the site's address is the custom domain GitHub Pages serves it from", () => {
+    const customDomain = readFileSync(join(REPO_ROOT, "CNAME"), "utf8").trim();
+    assert.equal(data.site.url, `https://${customDomain}`);
+  });
+
   test("the theme's files exist", () => {
     for (const file of ["assets/css/theme-dominoes.css", "assets/js/domino-train.js", "assets/img/wave-footer.svg", "assets/fonts/nunito.woff2"]) {
       assert.ok(existsSync(join(REPO_ROOT, file)), file);
