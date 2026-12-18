@@ -1,6 +1,6 @@
 # Privacy Policy for Mexican Train Scan & Score
 
-Effective December 5, 2026
+Effective December 13, 2026
 
 Mexican Train Scan & Score ("the app") helps you keep score for a game of Mexican Train dominoes. This policy explains what the app does with your information. In short: your games stay on your device, and the only information that leaves it is what Apple handles for purchases and what Google handles for ads.
 
@@ -24,7 +24,7 @@ The optional Unlock is a one-time purchase handled by Apple through the App Stor
 
 If you have not bought the Unlock, the app shows ads provided by Google AdMob: a banner at the bottom of some screens, and an optional ad you can watch to earn extra scans. Players who own the Unlock see no ads.
 
-To show ads, Google may collect and use information from your device, such as its IP address, device and advertising identifiers, and how you interact with ads. We ask Google for non-personalized ads, which are not based on your past activity. Google's own practices are described at [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites) and in the [Google Privacy Policy](https://policies.google.com/privacy).
+To show ads, Google may collect and use information from your device, such as its IP address, device and advertising identifiers, and how you interact with ads. Google may also derive your approximate location from your IP address, and may collect general information about how the app is used and diagnostic data such as crash logs and performance information, to serve and measure ads and keep its software working. We ask Google for non-personalized ads, which are not based on your past activity. Google's own practices are described at [How Google uses information from sites or apps that use our services](https://policies.google.com/technologies/partner-sites) and in the [Google Privacy Policy](https://policies.google.com/privacy).
 
 If you are in the European Economic Area or the United Kingdom, the app shows Google's consent form before requesting ads, and you can review your choices at any time from **Privacy Choices** in the app's Settings.
 
